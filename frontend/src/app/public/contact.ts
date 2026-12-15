@@ -2,6 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { DomSanitizer } from '@angular/platform-browser';
 import { ApiService } from '../core/api.service';
 import { SeoService } from '../core/seo.service';
 import { errorMessage } from '../core/interceptors';
@@ -21,7 +22,7 @@ import { mapsDirectionsUrl, mapsEmbedUrl, telLink, whatsappLink } from '../core/
           <div class="card box">
             <h3>Nos coordonnées</h3>
             @if (agence()?.adresse) { <p>📍 <strong>{{ agence()!.adresse }}</strong><br />{{ agence()?.ville }}</p> }
-            @if (agence()?.telephone) { <p>📞 <a [href]="telLink(agence()!.telephone)"><strong>{{ agence()!.telephone }}</strong></a> <span class="muted">(cliquez pour appeler)</span></p> }
+            @if (agence()?.telephone) { <p>📞 <a [href]="telLink(agence()!.telephone)"><strong>{{ agence()!.telephone }}</strong></a> <span class="muted" style="margin-left:6px">(cliquez pour appeler)</span></p> }
             @if (agence()?.whatsapp) { <p>💬 WhatsApp : <a [href]="whatsappLink(agence()!.whatsapp)" target="_blank" rel="noopener">{{ agence()!.whatsapp }}</a></p> }
             @if (agence()?.email) { <p>✉️ <a [href]="'mailto:' + agence()!.email">{{ agence()!.email }}</a></p> }
             <h3 style="margin-top:24px">Horaires</h3>
@@ -51,7 +52,7 @@ import { mapsDirectionsUrl, mapsEmbedUrl, telLink, whatsappLink } from '../core/
         <h2 class="mt">Nous trouver</h2>
         <div class="card map">
           <iframe title="Carte — Agence Immobilière" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            [src]="mapsEmbedUrl(agence()?.mapsQuery || agence()?.adresse)"></iframe>
+            [src]="mapSrc(agence()?.mapsQuery || agence()?.adresse)"></iframe>
         </div>
         @if (agence()?.mapsQuery || agence()?.adresse) {
           <p><a [href]="mapsDirectionsUrl(agence()?.mapsQuery || agence()?.adresse)" target="_blank" rel="noopener" class="btn btn-light btn-sm">Itinéraire Google Maps</a></p>
@@ -74,6 +75,9 @@ export class ContactPage implements OnInit {
   private api = inject(ApiService);
   private seo = inject(SeoService);
   private fb = inject(FormBuilder);
+  private sanitizer = inject(DomSanitizer);
+  /** URL Google Maps autorisee pour l'iframe (sinon NG0904 casse les bindings de la page). */
+  mapSrc(query?: string) { return this.sanitizer.bypassSecurityTrustResourceUrl(mapsEmbedUrl(query)); }
   agence = this.api.agence;
   sent = signal(false);
   sending = signal(false);

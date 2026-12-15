@@ -60,5 +60,9 @@ export class BienCard {
   typeLabels = TYPE_BIEN_LABELS;
   assetUrl = assetUrl;
   formatPrix = formatPrix;
-  onImgError(ev: Event): void { (ev.target as HTMLElement).style.display = 'none'; }
+  onImgError(ev: Event): void {
+    const img = ev.target as HTMLImageElement;
+    img.onerror = null;
+    img.src = 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80';
+  }
 }

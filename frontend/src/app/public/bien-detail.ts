@@ -2,6 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { DomSanitizer } from '@angular/platform-browser';
 import { ApiService } from '../core/api.service';
 import { Bien, STATUT_BIEN_LABELS, TYPE_BIEN_LABELS } from '../core/models';
 import { BienCard } from '../shared/bien-card';
@@ -35,12 +36,12 @@ import { assetUrl, bienMapQuery, facebookShareLink, formatPrix, mapsDirectionsUr
           @if (b.photos.length) {
             <div class="gallery">
               <button type="button" class="main-photo" (click)="openLightbox(0)" aria-label="Voir les photos en plein écran">
-                <img [src]="assetUrl(mainPhoto()?.imageUrl)" [alt]="b.titre" />
+                <img [src]="assetUrl(mainPhoto()?.imageUrl)" [alt]="b.titre" (error)="onImgError($event)" />
                 <span class="zoom-hint">🔍 {{ b.photos.length }} photo(s) — plein écran</span>
               </button>
               <div class="thumbs">
                 @for (p of b.photos.slice(0, 4); track p.id; let i = $index) {
-                  <button type="button" class="thumb" (click)="selectPhoto(i)"><img [src]="assetUrl(p.imageUrl)" [alt]="'Photo ' + (i + 1)" loading="lazy" /></button>
+                  <button type="button" class="thumb" (click)="selectPhoto(i)"><img [src]="assetUrl(p.imageUrl)" [alt]="'Photo ' + (i + 1)" loading="lazy" (error)="onImgError($event)" /></button>
                 }
               </div>
             </div>
@@ -68,7 +69,7 @@ import { assetUrl, bienMapQuery, facebookShareLink, formatPrix, mapsDirectionsUr
 
               <h2>Localisation</h2>
               <div class="card map">
-                <iframe title="Carte du bien" loading="lazy" referrerpolicy="no-referrer-when-downgrade" [src]="mapsEmbedUrl(mapQuery())"></iframe>
+                <iframe title="Carte du bien" loading="lazy" referrerpolicy="no-referrer-when-downgrade" [src]="mapSrc(mapQuery())"></iframe>
               </div>
               <p><a [href]="mapsDirectionsUrl(mapQuery())" target="_blank" rel="noopener">Ouvrir l'itinéraire Google Maps ↗</a></p>
 
@@ -105,7 +106,7 @@ import { assetUrl, bienMapQuery, facebookShareLink, formatPrix, mapsDirectionsUr
                     <div class="field"><label for="tel">Votre téléphone *</label><input id="tel" formControlName="telephone" inputmode="tel" autocomplete="tel" placeholder="Ex. : 98 123 456" />
                       @if (submitted() && form.controls.telephone.invalid) { <span class="error">Un numéro valide est obligatoire pour vous rappeler.</span> }</div>
                     <div class="field"><label for="msg">Message</label><textarea id="msg" rows="3" formControlName="message" placeholder="Je souhaite visiter ce bien…"></textarea></div>
-                    <button type="submit" class="btn btn-gold" style="width:100%" [disabled]="sending()">{{ sending() ? 'Envoi…' : 'Être rappelé par l\'agence' }}</button>
+                    <button type="submit" class="btn btn-gold" style="width:100%" [disabled]="sending()">{{ sending() ? 'Envoi…' : 'Être rappelé par l’agence' }}</button>
                   </form>
                 }
               </div>
@@ -155,13 +156,13 @@ import { assetUrl, bienMapQuery, facebookShareLink, formatPrix, mapsDirectionsUr
     .sep { margin: 0 7px; }
     .prixbox { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
     .prix { font-size: 1.7rem; font-weight: 800; color: var(--navy); }
-    .gallery { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 30px; }
-    .main-photo { position: relative; border: none; padding: 0; border-radius: var(--radius); overflow: hidden; cursor: zoom-in; background: #e3e9f0; }
-    .main-photo img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .gallery { display: grid; grid-template-columns: 1.9fr 1fr; gap: 12px; height: 440px; margin-bottom: 30px; }
+    .main-photo { position: relative; border: none; padding: 0; border-radius: var(--radius); overflow: hidden; cursor: zoom-in; background: #e3e9f0; min-width: 0; }
+    .main-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .zoom-hint { position: absolute; bottom: 12px; left: 12px; background: rgba(18,41,66,.82); color: #fff; padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 700; }
-    .thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .thumb { border: none; padding: 0; border-radius: 14px; overflow: hidden; cursor: pointer; background: #e3e9f0; }
-    .thumb img { width: 100%; height: 100%; min-height: 120px; object-fit: cover; display: block; }
+    .thumbs { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .thumb { border: none; padding: 0; border-radius: 14px; overflow: hidden; cursor: pointer; background: #e3e9f0; flex: 1; min-height: 0; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cols { grid-template-columns: 1.5fr .9fr; align-items: start; }
     .specgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0 0 8px; }
     .specgrid li { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; }
@@ -190,8 +191,10 @@ import { assetUrl, bienMapQuery, facebookShareLink, formatPrix, mapsDirectionsUr
     .lb-nav.prev { left: 16px; } .lb-nav.next { right: 16px; }
     .lb-count { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: #fff; font-weight: 800; background: rgba(255,255,255,.14); padding: 4px 14px; border-radius: 999px; }
     @media (max-width: 900px) {
-      .gallery { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr; height: auto; }
       .main-photo img { height: 280px; }
+      .thumbs { display: grid; grid-template-columns: 1fr 1fr; }
+      .thumb img { height: 140px; }
       .cols { grid-template-columns: 1fr; }
       .contact-box { position: static; }
       .prixbox { align-items: flex-start; }
@@ -203,6 +206,9 @@ export class BienDetailPage implements OnInit {
   private route = inject(ActivatedRoute);
   private seo = inject(SeoService);
   private fb = inject(FormBuilder);
+  private sanitizer = inject(DomSanitizer);
+  /** URL Google Maps autorisee pour l'iframe (sinon NG0904 casse les bindings de la page). */
+  mapSrc(query?: string) { return this.sanitizer.bypassSecurityTrustResourceUrl(mapsEmbedUrl(query)); }
   agence = this.api.agence;
   bien = signal<Bien | null>(null);
   similaires = signal<Bien[]>([]);
@@ -246,6 +252,11 @@ export class BienDetailPage implements OnInit {
   mainPhoto() { const b = this.bien(); return b ? (b.photos[this.selected()] || b.photos[0]) : null; }
   currentPhoto() { const b = this.bien(); const i = this.lightbox(); return b && i !== null ? b.photos[i] : null; }
   selectPhoto(i: number): void { this.selected.set(i); }
+  onImgError(ev: Event): void {
+    const img = ev.target as HTMLImageElement;
+    img.onerror = null;
+    img.src = 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1400&q=80';
+  }
   openLightbox(i: number): void { this.lightbox.set(i); }
   closeLightbox(): void { this.lightbox.set(null); }
   navPhoto(dir: number): void {

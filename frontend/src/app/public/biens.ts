@@ -69,10 +69,10 @@ import { SeoService } from '../core/seo.service';
   styles: [`
     .intro { max-width: 75ch; }
     .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; padding: 18px; margin: 24px 0 10px; }
-    .f { display: flex; flex-direction: column; gap: 5px; }
+    .f { display: flex; flex-direction: column; gap: 5px; flex: 1 1 160px; min-width: 0; }
     .f label { font-size: .82rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
-    .f select, .f input { padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; background: #fff; min-width: 150px; }
-    .f.grow { flex: 1; min-width: 190px; }
+    .f select, .f input { padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; background: #fff; width: 100%; min-width: 0; }
+    .f.grow { flex: 2 1 220px; }
     .f.grow input { width: 100%; }
     .actions { display: flex; gap: 8px; padding-bottom: 2px; }
     .count { margin: 6px 0 14px; font-weight: 700; }

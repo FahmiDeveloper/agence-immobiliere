@@ -35,14 +35,16 @@ import { assetUrl, formatPrix } from '../core/utils';
             @if (!b.visible) { <span class="tag">Brouillon / masqué</span> }
             <div class="muted small">{{ formatPrix(b) }} · {{ b.quartier || b.ville }} · {{ b.photos.length }} photo(s) · {{ b.vues }} vue(s)</div>
           </div>
-          <label class="statut">Statut
-            <select [ngModel]="b.statut" (ngModelChange)="setStatut(b, $event)">
-              @for (s of statuts; track s) { <option [value]="s">{{ statutLabels[s] }}</option> }
-            </select>
-          </label>
-          <button type="button" class="btn btn-light btn-sm" (click)="toggleFlag(b, 'visible')" [title]="b.visible ? 'Masquer (garder en brouillon)' : 'Publier'">
-            {{ b.visible ? 'Masquer' : 'Publier' }}
-          </button>
+          <div class="statut-cell">
+            <label class="statut">
+              <select aria-label="Statut du bien" [ngModel]="b.statut" (ngModelChange)="setStatut(b, $event)">
+                @for (s of statuts; track s) { <option [value]="s">{{ statutLabels[s] }}</option> }
+              </select>
+            </label>
+            <button type="button" class="btn btn-light btn-sm" (click)="toggleFlag(b, 'visible')" [title]="b.visible ? 'Masquer (garder en brouillon)' : 'Publier'">
+              {{ b.visible ? 'Masquer' : 'Publier' }}
+            </button>
+          </div>
           <button type="button" class="btn btn-light btn-sm" (click)="toggleFlag(b, 'aLaUne')" [title]="b.aLaUne ? 'Retirer de la une' : 'Mettre en avant sur la page d accueil'">
             {{ b.aLaUne ? '★ À la une' : '☆ À la une' }}
           </button>
@@ -67,8 +69,9 @@ import { assetUrl, formatPrix } from '../core/utils';
     .grow { flex: 1; min-width: 200px; }
     .tag.gold { background: #f3e3b3; color: #6b5200; }
     .small { font-size: .87rem; }
-    .statut { display: flex; flex-direction: column; gap: 3px; font-size: .8rem; font-weight: 800; color: var(--muted); }
-    .statut select { padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; font-weight: 600; }
+    .statut-cell { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .statut { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
+    .statut select { padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; font-weight: 600; line-height: 1.25; }
   `],
 })
 export class BiensAdminPage implements OnInit {

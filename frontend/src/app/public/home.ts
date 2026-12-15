@@ -23,8 +23,10 @@ import { SeoService } from '../core/seo.service';
               <button type="button" [class.on]="offre() === 'LOCATION'" (click)="offre.set('LOCATION')">Louer</button>
               <button type="button" [class.on]="offre() === null" (click)="offre.set(null)">Tout</button>
             </div>
-            <input [(ngModel)]="ville" name="ville" placeholder="Ville ou quartier… (ex. La Marsa, Sousse)" aria-label="Ville ou quartier" />
-            <button type="submit" class="btn btn-primary">Rechercher</button>
+            <div class="search-row">
+              <input [(ngModel)]="ville" name="ville" placeholder="Ville ou quartier…" aria-label="Ville ou quartier" />
+              <button type="submit" class="btn btn-primary">Rechercher</button>
+            </div>
           </form>
           <ul class="reassure">
             <li>Biens vérifiés par l'agence</li>
@@ -79,10 +81,12 @@ import { SeoService } from '../core/seo.service';
     .hero { background: linear-gradient(140deg, #e9eff6 0%, #f6f8fa 55%, #fff 100%); padding: 64px 0 56px; border-bottom: 1px solid var(--line); }
     .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
     .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 16px; }
-    .hero h1 span { color: var(--navy); box-shadow: inset 0 -0.35em 0 #f3e3b3; }
+    .hero h1 span { color: var(--gold-dark); }
     .lead { font-size: 1.15rem; color: var(--muted); max-width: 56ch; }
-    .search { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 14px; margin: 26px 0 18px; box-shadow: var(--shadow); }
-    .search input { flex: 1; min-width: 180px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; }
+    .search { display: flex; flex-direction: column; gap: 12px; padding: 16px; margin: 26px 0 18px; box-shadow: var(--shadow); }
+    .search .seg { align-self: flex-start; }
+    .search-row { display: flex; gap: 10px; }
+    .search input { flex: 1; min-width: 0; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; }
     .seg { display: inline-flex; background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px; }
     .seg button { border: none; background: transparent; padding: 8px 16px; border-radius: 999px; font-weight: 800; font-family: inherit; cursor: pointer; color: var(--muted); }
     .seg button.on { background: var(--navy); color: #fff; }
@@ -94,8 +98,8 @@ import { SeoService } from '../core/seo.service';
     .cards { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-top: 34px; }
     .two { grid-template-columns: 1fr 1fr; align-items: start; }
     .steps { grid-template-columns: 1fr; gap: 14px; }
-    .step { padding: 18px 22px; display: flex; gap: 16px; align-items: flex-start; }
-    .step h3 { margin: 2px 0 4px; font-size: 1.05rem; }
+    .step { padding: 20px 22px; display: flex; flex-direction: column; gap: 4px; }
+    .step h3 { margin: 8px 0 2px; font-size: 1.12rem; }
     .step p { margin: 0; }
     .num { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: #231a02; font-weight: 800; flex-shrink: 0; }
     .pre { white-space: pre-line; }

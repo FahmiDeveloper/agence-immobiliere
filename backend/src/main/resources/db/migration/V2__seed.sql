@@ -43,5 +43,5 @@ INSERT INTO photo_bien (bien_id, image_url, ordre, principale) VALUES
  (4, 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80', 0, TRUE),
  (5, 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=80', 0, TRUE),
  (5, 'https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=1400&q=80', 1, FALSE),
- (6, 'https://images.unsplash.com/photo-1502672260266-1c1e28a5c1d3?auto=format&fit=crop&w=1400&q=80', 0, TRUE),
+ (6, 'https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1400&q=80', 0, TRUE),
  (6, 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=1400&q=80', 1, FALSE);
