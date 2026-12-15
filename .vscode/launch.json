@@ -1,0 +1,34 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Backend Agence Immobiliere (Spring Boot)",
+      "request": "launch",
+      "mainClass": "tn.agenceimmo.backend.AgenceImmoApplication",
+      "projectName": "agence-immo-backend",
+      "cwd": "${workspaceFolder}/backend",
+      "env": {
+        "DB_URL": "jdbc:postgresql://localhost:5432/agence_immo",
+        "DB_USERNAME": "agence",
+        "DB_PASSWORD": "agence"
+      }
+    },
+    {
+      "type": "chrome",
+      "name": "Frontend Agence Immobiliere (Chrome)",
+      "request": "launch",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}/frontend"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Agence Immobiliere - Backend + Frontend",
+      "configurations": [
+        "Backend Agence Immobiliere (Spring Boot)",
+        "Frontend Agence Immobiliere (Chrome)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "files.eol": "\n",
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/target": true,
+    "**/.angular": true
+  },
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "typescript.preferences.quoteStyle": "single",
+  "angular.enable-strict-mode-prompt": false
+}
