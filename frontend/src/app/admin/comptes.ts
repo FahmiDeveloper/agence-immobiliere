@@ -22,8 +22,10 @@ import { AuthService } from '../core/auth.service';
           <div class="rowline">
             <span class="grow"><strong>{{ u.nom }}</strong>@if (auth.user()?.id === u.id) { <span class="tag">Vous</span> }<br />
               <small class="muted">{{ u.email }}</small></span>
-            <span class="tag">{{ u.role }}</span>
-            <span class="badge" [class.st-done]="u.actif" [class.st-loue]="!u.actif">{{ u.actif ? 'Actif' : 'Désactivé' }}</span>
+            <span class="badges">
+              <span class="tag role-tag">{{ u.role }}</span>
+              <span class="badge actif-badge" [class.st-done]="u.actif" [class.st-loue]="!u.actif">{{ u.actif ? 'Actif' : 'Désactivé' }}</span>
+            </span>
             @if (u.id !== auth.user()?.id) {
               <button type="button" class="btn btn-light btn-sm" (click)="toggleActif(u)">{{ u.actif ? 'Désactiver' : 'Réactiver' }}</button>
               <button type="button" class="btn btn-danger btn-sm" (click)="remove(u)">Supprimer</button>
@@ -66,8 +68,17 @@ import { AuthService } from '../core/auth.service';
     h1 { margin-top: 0; }
     .layout { grid-template-columns: 1.1fr .9fr; align-items: start; margin-top: 18px; }
     .box { padding: 24px; } .box h2 { margin-top: 0; font-size: 1.3rem; }
-    .rowline { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--line); }
-    .grow { flex: 1; min-width: 160px; }
+    .rowline { display: flex; gap: 10px; align-items: center; flex-wrap: nowrap; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .grow { flex: 1; min-width: 0; overflow: hidden; }
+    .grow strong { display: inline-block; vertical-align: middle; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .grow small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rowline .btn { flex-shrink: 0; }
+    @media (max-width: 640px) { .rowline { flex-wrap: wrap; } }
+    /* Badges groupes et alignes : role + statut toujours a la meme place, meme hauteur */
+    .badges { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .rowline .tag, .rowline .badge { display: inline-flex; align-items: center; justify-content: center; height: 26px; box-sizing: border-box; white-space: nowrap; }
+    .role-tag { min-width: 92px; }
+    .actif-badge { min-width: 86px; }
     .btnrow { display: flex; gap: 10px; flex-wrap: wrap; }
     @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
   `],

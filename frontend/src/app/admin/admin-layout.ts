@@ -27,7 +27,6 @@ import { AdminService } from '../core/admin.service';
           }
         </nav>
         <div class="side-foot">
-          <p class="user">{{ auth.user()?.nom }}<br /><span class="tag">{{ auth.user()?.role }}</span></p>
           <a routerLink="/" target="_blank">Voir le site public ↗</a>
           <button type="button" class="btn btn-light btn-sm" (click)="logout()">Se déconnecter</button>
         </div>
@@ -54,7 +53,6 @@ import { AdminService } from '../core/admin.service';
     .count { background: var(--gold); color: #231a02; border-radius: 999px; min-width: 24px; height: 24px; display: inline-grid; place-items: center; font-size: .8rem; padding: 0 6px; }
     .side-foot { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgba(255,255,255,.2); padding-top: 16px; }
     .side-foot a { color: #b9d2e8; font-size: .92rem; }
-    .user { color: #dce4ec; margin: 0; }
     .main { flex: 1; min-width: 0; }
     .topbar { display: flex; align-items: center; gap: 12px; justify-content: space-between; background: #fff; border-bottom: 1px solid var(--line); padding: 12px 22px; position: sticky; top: 0; z-index: 20; }
     .burger { display: none; background: none; border: none; font-size: 1.4rem; cursor: pointer; }

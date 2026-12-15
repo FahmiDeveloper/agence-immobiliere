@@ -35,7 +35,7 @@ import { formatDateTime, telLink, whatsappLink } from '../core/utils';
             </div>
             <div class="telbox">
               <a [href]="telLink(r.telephone)" class="btn btn-primary btn-sm">📞 {{ r.telephone }}</a>
-              <a [href]="whatsappLink(r.telephone, 'Bonjour ' + r.nom + ', suite à votre demande sur notre site…')" target="_blank" rel="noopener" class="btn btn-wa btn-sm">WhatsApp</a>
+              <a [href]="whatsappLink(r.telephone, 'Bonjour ' + r.nom + ', suite à votre demande sur notre site…')" target="_blank" rel="noopener" class="btn btn-wa btn-sm"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.4 7L4 29l7.3-2.3c1.5.8 3.1 1.2 4.7 1.2 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2 1 1-3.1-.2-.3c-.9-1.4-1.3-3-1.3-4.6C7.7 11.2 11.5 7.4 16 7.4S24.3 11.2 24.3 16 20.5 24.8 16 24.8zm4.6-7.2c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-1.4-.7-2.4-1.6-3.3-3-.3-.4 0-.5.2-.8l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9 1.1 2.1 2.5 4 4.9 5.1 1.8.8 2.2.9 2.9.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.6-.3z"/></svg><span>WhatsApp</span></a>
             </div>
           </header>
           @if (r.bienTitre) {
@@ -76,6 +76,10 @@ import { formatDateTime, telLink, whatsappLink } from '../core/utils';
     .item header strong { font-size: 1.1rem; margin-right: 10px; }
     .small { font-size: .88rem; }
     .telbox { display: flex; gap: 8px; flex-wrap: wrap; }
+    /* Bouton WhatsApp de la liste : icone blanche + texte blanc */
+    .btn-wa { color: #fff; padding: 8px 16px; }
+    .btn-wa:hover { color: #fff; }
+    .btn-wa svg { flex-shrink: 0; }
     .bien { margin: 12px 0 4px; }
     .msg { background: #eaf0f7; border-radius: 12px; padding: 12px 14px; }
     .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin-top: 14px; border-top: 1px solid var(--line); padding-top: 14px; }

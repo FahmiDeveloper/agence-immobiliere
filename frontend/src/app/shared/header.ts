@@ -33,7 +33,7 @@ import { assetUrl, telLink } from '../core/utils';
             <a class="nav-tel" [href]="telLink(agence()!.telephone)">📞 {{ agence()!.telephone }}</a>
           }
           @if (auth.isLoggedIn()) {
-            <a [routerLink]="auth.isGerant() ? '/admin' : '/admin/biens'" class="btn btn-light btn-sm nav-cta">🔓 Mon espace</a>
+            <a [routerLink]="auth.isGerant() ? '/admin' : '/admin/biens'" class="btn btn-light btn-sm nav-cta">👤 Mon espace</a>
           } @else {
             <a routerLink="/admin/login" class="btn btn-light btn-sm nav-cta" title="Espace privé du gérant et de l'employé">🔒 Connexion</a>
           }
@@ -51,7 +51,7 @@ import { assetUrl, telLink } from '../core/utils';
     .logo-fallback { width: 46px; height: 46px; border-radius: 12px; background: var(--navy); display: grid; place-items: center; flex-shrink: 0; }
     .brand-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
     .brand-text strong { font-size: 1.08rem; white-space: nowrap; }
-    .brand-text small { color: var(--muted); font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+    .brand-text small { color: var(--muted); font-size: .82rem; white-space: nowrap; }
     .nav { display: flex; align-items: center; gap: 18px; font-weight: 700; font-size: .96rem; }
     .nav a { color: var(--ink); white-space: nowrap; padding: 6px 1px; border-bottom: 3px solid transparent; transition: color .15s; }
     .nav a:hover { color: var(--navy); text-decoration: none; }
@@ -65,6 +65,9 @@ import { assetUrl, telLink } from '../core/utils';
     .nav a.btn-light:hover { background: #eaf0f7; color: var(--navy-dark); }
     .nav-tel { color: var(--navy-dark) !important; }
     .burger { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--ink); flex-shrink: 0; padding: 6px 10px; }
+    @media (max-width: 1400px) {
+      .nav-tel { display: none; }
+    }
     @media (max-width: 1280px) {
       .nav { gap: 13px; font-size: .92rem; }
       .brand-text small { display: none; }
