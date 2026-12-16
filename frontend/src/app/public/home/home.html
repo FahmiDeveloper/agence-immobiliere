@@ -1,0 +1,303 @@
+<section class="hero">
+  <div class="hero-media">
+    <img src="/sample/hero.svg" alt="{{ 'Paysage immobilier méditerranéen à Médenine' | t }}" />
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">{{ 'Agence immobilière · Médenine & Sud tunisien' | t }}</span>
+      <h1>
+        {{ 'Votre prochain lieu de vie' | t }}
+        <em>{{ 'commence ici.' | t }}</em>
+      </h1>
+      <p>
+        {{ 'Villas, appartements, terrains et locaux commerciaux : nous sélectionnons des biens qui vous ressemblent, à Médenine, Djerba, Zarzis et Ben Gardane.' | t }}
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/biens" class="btn btn-gold">
+          {{ 'Découvrir nos biens' | t }}
+          <app-icon name="arrow-right" [size]="17" />
+        </a>
+        <a routerLink="/contact" class="btn btn-outline-light">{{ 'Parler à un conseiller' | t }}</a>
+      </div>
+    </div>
+
+    <div class="hero-search">
+      <div class="search-tabs">
+        <button
+          type="button"
+          [class.active]="searchModel.offerType === 'VENTE'"
+          (click)="setOfferType('VENTE')"
+        >
+          {{ 'Acheter' | t }}
+        </button>
+        <button
+          type="button"
+          [class.active]="searchModel.offerType === 'LOCATION'"
+          (click)="setOfferType('LOCATION')"
+        >
+          {{ 'Louer' | t }}
+        </button>
+      </div>
+
+      <form class="search-form" (ngSubmit)="submitSearch()">
+        <div class="field">
+          <label for="home-type">{{ 'Type de bien' | t }}</label>
+          <select id="home-type" name="propertyType" [(ngModel)]="searchModel.propertyType">
+            <option value="">{{ 'Tous les types' | t }}</option>
+            @for (type of types; track type) {
+              <option [value]="type">{{ typeLabels[type] | t }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="home-city">{{ 'Ville' | t }}</label>
+          <select id="home-city" name="city" [(ngModel)]="searchModel.city">
+            <option value="">{{ 'Toutes les villes' | t }}</option>
+            @for (city of cities(); track city) {
+              <option [value]="city">{{ city }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="search-row">
+          <div class="field">
+            <label for="home-budget">{{ 'Budget max (DT)' | t }}</label>
+            <input
+              id="home-budget"
+              name="maxPrice"
+              type="number"
+              min="0"
+              step="1000"
+              placeholder="{{ 'Ex. 250 000' | t }}"
+              [(ngModel)]="searchModel.maxPrice"
+            />
+          </div>
+          <div class="field">
+            <label for="home-rooms">{{ 'Pièces min.' | t }}</label>
+            <select id="home-rooms" name="minRooms" [(ngModel)]="searchModel.minRooms">
+              <option [ngValue]="null">{{ 'Toutes' | t }}</option>
+              <option [ngValue]="1">1+</option>
+              <option [ngValue]="2">2+</option>
+              <option [ngValue]="3">3+</option>
+              <option [ngValue]="4">4+</option>
+              <option [ngValue]="5">5+</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-pine btn-block">
+          <app-icon name="search" [size]="17" />
+          {{ 'Rechercher' | t }}
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="container hero-stats-inner">
+      <div class="hero-stat">
+        <strong>15+</strong>
+        <span>{{ 'années d’expérience' | t }}</span>
+      </div>
+      <div class="hero-stat">
+        <strong>300+</strong>
+        <span>{{ 'familles accompagnées' | t }}</span>
+      </div>
+      <div class="hero-stat">
+        <strong>120+</strong>
+        <span>{{ 'biens vendus' | t }}</span>
+      </div>
+      <div class="hero-stat">
+        <strong>4</strong>
+        <span>{{ 'villes couvertes' | t }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section featured">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{{ 'Sélection Agence Immo' | t }}</span>
+        <h2 class="section-title">{{ 'Nos biens à la une' | t }}</h2>
+        <p class="section-lead">
+          {{ 'Une sélection de biens vérifiés, choisis pour leur emplacement, leur luminosité et leur potentiel.' | t }}
+        </p>
+      </div>
+      <a routerLink="/biens" class="btn btn-outline">
+        {{ 'Voir tous les biens' | t }}
+        <app-icon name="arrow-right" [size]="16" />
+      </a>
+    </div>
+
+    @if (loading()) {
+      <div class="grid-cards">
+        @for (item of [1, 2, 3]; track item) {
+          <div class="skeleton"></div>
+        }
+      </div>
+    } @else if (featured().length) {
+      <div class="grid-cards">
+        @for (property of featured(); track property.id; let index = $index) {
+          <app-property-card [property]="property" [priority]="index === 0" />
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <h3>{{ 'Les premières annonces arrivent bientôt' | t }}</h3>
+        <p>{{ 'Contactez-nous pour connaître nos biens disponibles en avant-première.' | t }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="section why">
+  <div class="container why-grid">
+    <div class="why-intro">
+      <span class="eyebrow">{{ 'Pourquoi Agence Immo ?' | t }}</span>
+      <h2 class="section-title">{{ 'Un accompagnement qui inspire confiance.' | t }}</h2>
+      <p class="section-lead">
+        {{ 'Acheter ou louer un bien est une décision importante. Nous mettons notre connaissance du terrain et notre transparence au service de votre projet.' | t }}
+      </p>
+      <a routerLink="/a-propos" class="btn btn-pine mt-3">
+        {{ 'Notre histoire' | t }}
+        <app-icon name="arrow-right" [size]="16" />
+      </a>
+    </div>
+
+    <div class="why-cards">
+      <article class="why-card">
+        <span class="why-icon"><app-icon name="shield" [size]="22" /></span>
+        <h3>{{ 'Biens vérifiés' | t }}</h3>
+        <p>
+          {{ 'Chaque bien est visité et contrôlé : titre de propriété, état, voisinage. Vous avancez avec des informations fiables.' | t }}
+        </p>
+      </article>
+      <article class="why-card">
+        <span class="why-icon"><app-icon name="pin" [size]="22" /></span>
+        <h3>{{ 'Expertise locale' | t }}</h3>
+        <p>
+          {{ 'Médenine, Djerba, Zarzis, Ben Gardane : nous connaissons les quartiers, les prix réels et les opportunités du Sud tunisien.' | t }}
+        </p>
+      </article>
+      <article class="why-card">
+        <span class="why-icon"><app-icon name="users" [size]="22" /></span>
+        <h3>{{ 'Écoute & réactivité' | t }}</h3>
+        <p>
+          {{ 'Un interlocuteur unique, joignable par téléphone ou WhatsApp, qui répond rapidement et vous accompagne jusqu’à la signature.' | t }}
+        </p>
+      </article>
+      <article class="why-card">
+        <span class="why-icon"><app-icon name="sparkles" [size]="22" /></span>
+        <h3>{{ 'Transparence' | t }}</h3>
+        <p>
+          {{ 'Prix affichés, photos réelles, détails complets. Pas de mauvaise surprise, seulement des projets qui se concrétisent.' | t }}
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section-sand about-teaser">
+  <div class="container about-teaser-grid">
+    <div class="about-media">
+      <img src="/sample/villa-2.svg" alt="{{ 'Villa en bord de mer dans le Sud tunisien' | t }}" />
+      <div class="about-badge">
+        <strong>15+</strong>
+        <span>{{ 'années à vos côtés' | t }}</span>
+      </div>
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow">{{ 'L’agence' | t }}</span>
+      <h2 class="section-title">{{ 'Une agence de proximité, ancrée dans sa région.' | t }}</h2>
+      <p>
+        {{ settings().aboutText }}
+      </p>
+      <ul class="about-points">
+        <li><app-icon name="check" [size]="18" /> {{ 'Conseils personnalisés pour chaque projet' | t }}</li>
+        <li><app-icon name="check" [size]="18" /> {{ 'Accompagnement des Tunisiens résidant à l’étranger' | t }}</li>
+        <li><app-icon name="check" [size]="18" /> {{ 'Estimation et mise en valeur de votre bien' | t }}</li>
+      </ul>
+      <a routerLink="/a-propos" class="btn btn-pine mt-3">{{ 'En savoir plus' | t }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section testimonials">
+  <div class="container">
+    <div class="section-head section-head-centered">
+      <div>
+        <span class="eyebrow">{{ 'Ils nous font confiance' | t }}</span>
+        <h2 class="section-title">{{ 'Des projets qui deviennent réalité.' | t }}</h2>
+      </div>
+    </div>
+
+    <div class="testimonial-grid">
+      <figure class="testimonial">
+        <app-icon name="quote" [size]="26" class="testimonial-quote" />
+        <blockquote>
+          {{ '« Nous cherchions une maison à Médenine pour notre famille. L’équipe nous a écoutés et proposé exactement ce qu’il fallait. Tout a été clair du début à la signature. »' | t }}
+        </blockquote>
+        <figcaption>
+          <span class="testimonial-avatar">{{ 'MB' | t }}</span>
+          <span>
+            <strong>{{ 'Mohamed B.' | t }}</strong>
+            <small>{{ 'Achat d’une maison · Médenine' | t }}</small>
+          </span>
+        </figcaption>
+      </figure>
+
+      <figure class="testimonial">
+        <app-icon name="quote" [size]="26" class="testimonial-quote" />
+        <blockquote>
+          {{ '« Résidant en France, j’avais besoin d’une agence sérieuse pour louer mon appartement à Djerba. Tout est géré, les comptes rendus sont réguliers. Je recommande. »' | t }}
+        </blockquote>
+        <figcaption>
+          <span class="testimonial-avatar">{{ 'ST' | t }}</span>
+          <span>
+            <strong>{{ 'Samia T.' | t }}</strong>
+            <small>{{ 'Gestion locative · Djerba' | t }}</small>
+          </span>
+        </figcaption>
+      </figure>
+
+      <figure class="testimonial">
+        <app-icon name="quote" [size]="26" class="testimonial-quote" />
+        <blockquote>
+          {{ '« J’ai trouvé un terrain constructible en quelques jours. Les informations étaient justes, le titre vérifié, et l’accompagnement jusqu’à l’acte a été impeccable. »' | t }}
+        </blockquote>
+        <figcaption>
+          <span class="testimonial-avatar">{{ 'KJ' | t }}</span>
+          <span>
+            <strong>{{ 'Karim J.' | t }}</strong>
+            <small>{{ 'Achat d’un terrain · Médenine' | t }}</small>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-band-inner">
+    <div>
+      <span class="eyebrow">{{ 'Prêt à avancer ?' | t }}</span>
+      <h2>{{ 'Parlons de votre projet immobilier.' | t }}</h2>
+      <p>
+        {{ 'Une question, une recherche précise, une estimation ? Notre équipe vous répond du lundi au samedi.' | t }}
+      </p>
+    </div>
+    <div class="cta-band-actions">
+      <a routerLink="/contact" class="btn btn-gold">
+        {{ 'Nous contacter' | t }}
+        <app-icon name="arrow-right" [size]="17" />
+      </a>
+      <a [href]="'tel:' + settings().phone" class="cta-phone">
+        <app-icon name="phone" [size]="18" />
+        {{ settings().phone }}
+      </a>
+    </div>
+  </div>
+</section>

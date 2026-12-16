@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Villa de luxe au coucher du soleil">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c99a"/>
+      <stop offset=".45" stop-color="#f3a87f"/>
+      <stop offset=".75" stop-color="#c97a70"/>
+      <stop offset="1" stop-color="#7c5468"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c78a7d"/>
+      <stop offset=".55" stop-color="#8c6570"/>
+      <stop offset="1" stop-color="#4e4a60"/>
+    </linearGradient>
+    <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3c39b"/>
+      <stop offset=".5" stop-color="#b9817c"/>
+      <stop offset="1" stop-color="#5a616f"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7e7d2"/>
+      <stop offset="1" stop-color="#cfa98e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="830" cy="250" r="76" fill="#f8debc" opacity=".9"/>
+  <rect y="340" width="1200" height="160" fill="url(#sea)"/>
+  <g stroke="#f2c9a5" stroke-width="3" opacity=".35" fill="none">
+    <path d="M0 390h1200M0 424h1200M0 458h1200M0 490h1200"/>
+  </g>
+  <rect y="500" width="1200" height="300" fill="#5d4c50"/>
+
+  <g>
+    <rect x="250" y="280" width="310" height="210" fill="url(#wall)"/>
+    <rect x="560" y="330" width="270" height="160" fill="#e8cdb3"/>
+    <rect x="250" y="280" width="310" height="12" fill="#9d7a69"/>
+    <rect x="560" y="330" width="270" height="10" fill="#9d7a69"/>
+    <g fill="#3f4e58">
+      <rect x="286" y="322" width="104" height="86"/>
+      <rect x="410" y="322" width="104" height="86"/>
+      <rect x="600" y="362" width="86" height="82"/>
+      <rect x="706" y="362" width="86" height="82"/>
+    </g>
+    <g fill="#f5c97e" opacity=".8">
+      <rect x="296" y="332" width="30" height="66"/>
+      <rect x="420" y="332" width="30" height="66"/>
+      <rect x="610" y="372" width="22" height="62"/>
+      <rect x="716" y="372" width="22" height="62"/>
+    </g>
+    <rect x="250" y="452" width="580" height="48" fill="#5a4a4b"/>
+    <g stroke="#d7b493" stroke-width="6">
+      <path d="M270 280V244M330 280V244M390 280V244M450 280V244M510 280V244"/>
+    </g>
+  </g>
+
+  <g>
+    <rect x="120" y="588" width="960" height="190" rx="8" fill="#7a6360"/>
+    <rect x="150" y="604" width="900" height="150" rx="4" fill="url(#pool)"/>
+    <g stroke="#f6d3b1" stroke-width="4" opacity=".35" fill="none">
+      <path d="M180 640h840M180 676h840M180 712h840"/>
+    </g>
+  </g>
+
+  <g>
+    <path d="M120 800V620c0-30 12-52 28-52 16 0 28 22 28 52v180z" fill="#443a3d"/>
+    <g fill="#4a4c45">
+      <path d="M148 590c-48-26-84-14-106 2 30 2 44 12 106 8z"/>
+      <path d="M148 586c46-30 84-20 106-6-30 6-44 18-106 18z"/>
+      <path d="M146 574c-12-48 0-82 18-102-2 36 6 58-18 102z"/>
+    </g>
+  </g>
+  <g>
+    <path d="M1050 800V650c0-26 10-46 24-46s24 20 24 46v150z" fill="#443a3d"/>
+    <g fill="#4a4c45">
+      <path d="M1074 626c-42-24-72-12-92 2 26 2 38 10 92 6z"/>
+      <path d="M1074 622c40-26 72-18 92-4-26 6-38 16-92 16z"/>
+      <path d="M1072 610c-10-42 0-72 16-90-2 32 4 50-16 90z"/>
+    </g>
+  </g>
+</svg>

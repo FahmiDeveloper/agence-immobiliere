@@ -3,7 +3,7 @@
   "configurations": [
     {
       "type": "java",
-      "name": "Backend Agence Immobiliere (Spring Boot)",
+      "name": "Backend Agence Immo (Spring Boot)",
       "request": "launch",
       "mainClass": "tn.agenceimmo.backend.AgenceImmoApplication",
       "projectName": "agence-immo-backend",
@@ -16,7 +16,7 @@
     },
     {
       "type": "chrome",
-      "name": "Frontend Agence Immobiliere (Chrome)",
+      "name": "Frontend Agence Immo (Chrome)",
       "request": "launch",
       "url": "http://localhost:4200",
       "webRoot": "${workspaceFolder}/frontend"
@@ -24,11 +24,8 @@
   ],
   "compounds": [
     {
-      "name": "Agence Immobiliere - Backend + Frontend",
-      "configurations": [
-        "Backend Agence Immobiliere (Spring Boot)",
-        "Frontend Agence Immobiliere (Chrome)"
-      ]
+      "name": "Agence Immo — Backend + Frontend",
+      "configurations": ["Backend Agence Immo (Spring Boot)", "Frontend Agence Immo (Chrome)"]
     }
   ]
 }

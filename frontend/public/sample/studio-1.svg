@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Studio moderne meuble">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8e6ee"/>
+      <stop offset="1" stop-color="#f9f0df"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf8ee"/>
+      <stop offset="1" stop-color="#e6d5ba"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8bc6ce"/>
+      <stop offset=".55" stop-color="#c3e5e7"/>
+      <stop offset="1" stop-color="#6ea7b1"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7d4b2"/>
+      <stop offset="1" stop-color="#cdb48e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="950" cy="150" r="58" fill="#f5d9a4" opacity=".8"/>
+  <rect y="590" width="1200" height="210" fill="url(#ground)"/>
+
+  <g>
+    <rect x="330" y="280" width="520" height="280" fill="url(#wall)"/>
+    <rect x="330" y="280" width="520" height="14" fill="#cbb18b"/>
+    <rect x="330" y="380" width="520" height="12" fill="#e8d9c1"/>
+    <rect x="380" y="320" width="270" height="210" fill="#2f5057"/>
+    <rect x="396" y="336" width="238" height="178" fill="url(#glass)"/>
+    <g stroke="#effafa" stroke-width="5" opacity=".5">
+      <path d="M476 336v178M566 336v178"/>
+    </g>
+
+    <rect x="700" y="320" width="90" height="210" fill="#355c63"/>
+    <rect x="714" y="336" width="62" height="66" fill="#9ed2d6" opacity=".5"/>
+    <rect x="714" y="424" width="62" height="92" fill="#2b4a50"/>
+
+    <g>
+      <rect x="350" y="250" width="480" height="16" rx="4" fill="#8f7759"/>
+      <g stroke="#8f7759" stroke-width="6">
+        <path d="M374 250v-46M434 250v-46M494 250v-46M554 250v-46M614 250v-46M674 250v-46M734 250v-46M794 250v-46"/>
+      </g>
+    </g>
+
+    <rect x="310" y="560" width="560" height="16" fill="#c9af89"/>
+    <g stroke="#b39a76" stroke-width="4" opacity=".5">
+      <path d="M340 576v50M420 576v50M500 576v50M580 576v50M660 576v50M740 576v50M820 576v50"/>
+    </g>
+  </g>
+
+  <g>
+    <rect x="880" y="470" width="180" height="118" fill="#efdfc6"/>
+    <rect x="880" y="470" width="180" height="12" fill="#cfb58f"/>
+    <rect x="906" y="500" width="54" height="58" fill="#35636c"/>
+    <rect x="982" y="500" width="54" height="58" fill="#35636c"/>
+  </g>
+
+  <g>
+    <circle cx="270" cy="700" r="46" fill="none" stroke="#3a5f65" stroke-width="7"/>
+    <circle cx="270" cy="700" r="42" fill="none" stroke="#6ea7b1" stroke-width="3"/>
+    <path d="M270 700l40-34M270 700l-38 8M270 700l30 30" stroke="#3a5f65" stroke-width="5" fill="none"/>
+    <circle cx="270" cy="700" r="6" fill="#3a5f65"/>
+    <rect x="180" y="744" width="180" height="8" rx="4" fill="#bca27c"/>
+  </g>
+
+  <g>
+    <path d="M1070 800V660c0-28 11-48 26-48s26 20 26 48v140z" fill="#8d7656"/>
+    <g fill="#37795d">
+      <path d="M1096 634c-44-26-76-14-96 2 28 2 40 10 96 6z"/>
+      <path d="M1096 630c42-28 76-18 98-4-28 6-40 16-98 16z"/>
+      <path d="M1094 618c-10-44 0-76 18-96-2 34 4 54-18 96z"/>
+    </g>
+  </g>
+  <g fill="#c6ad88">
+    <circle cx="880" cy="706" r="10"/>
+    <circle cx="915" cy="720" r="8"/>
+  </g>
+</svg>

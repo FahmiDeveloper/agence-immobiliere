@@ -1,0 +1,232 @@
+<div class="page-actions">
+  <div>
+    <h2 class="page-heading">{{ 'Demandes clients' | t }}</h2>
+    <p class="page-sub">{{ allRequests() }} demande{{ allRequests() > 1 ? 's' : '' }} reçue{{ allRequests() > 1 ? 's' : '' }} depuis le site</p>
+  </div>
+  <div class="search-field">
+    <app-icon name="search" [size]="16" />
+    <input
+      type="search"
+      placeholder="{{ 'Nom, téléphone, référence…' | t }}"
+      [(ngModel)]="filters.q"
+      (keyup.enter)="applySearch()"
+      aria-label="{{ 'Rechercher une demande' | t }}"
+    />
+  </div>
+</div>
+
+<div class="request-tabs">
+  <button type="button" class="request-tab" [class.active]="filters.status === null" (click)="setStatusFilter(null)">
+    {{ 'Toutes' | t }}
+    <span class="tab-count">{{ allRequests() }}</span>
+  </button>
+  @for (status of statuses; track status) {
+    <button
+      type="button"
+      class="request-tab"
+      [class.active]="filters.status === status"
+      (click)="setStatusFilter(status)"
+    >
+      {{ statusLabels[status] | t }}
+      <span class="tab-count" [class.tab-count-hot]="status === 'NOUVELLE' && counts()[status] > 0">
+        {{ counts()[status] }}
+      </span>
+    </button>
+  }
+</div>
+
+@if (loading()) {
+  <div class="request-grid">
+    @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+      <div class="skeleton request-skeleton"></div>
+    }
+  </div>
+} @else if (requests().length) {
+  <div class="request-grid" [class.request-grid-dim]="hasSelection()">
+    @for (request of requests(); track request.id) {
+      <article class="request-card" [class.request-new]="request.status === 'NOUVELLE'" (click)="open(request)">
+        <header class="request-card-head">
+          <span class="request-card-avatar">{{ request.fullName.charAt(0).toUpperCase() }}</span>
+          <div class="request-card-who">
+            <strong>{{ request.fullName }}</strong>
+            <a [href]="telUrl(request.phone)" (click)="$event.stopPropagation()">
+              <app-icon name="phone" [size]="12" />
+              {{ request.phone }}
+            </a>
+          </div>
+          <span class="badge" [class]="statusClass(request.status)">
+            {{ statusLabels[request.status] | t }}
+          </span>
+        </header>
+
+        <p class="request-card-message">{{ request.message }}</p>
+
+        <div class="request-card-property">
+          @if (request.propertyImageUrl) {
+            <img [src]="mediaUrl(request.propertyImageUrl)" [alt]="request.propertyTitle ?? 'Bien'" />
+          } @else {
+            <span class="request-card-property-empty"><app-icon name="home" [size]="17" /></span>
+          }
+          <div>
+            @if (request.propertyTitle) {
+              <strong>{{ request.propertyTitle }}</strong>
+              <span>Réf. {{ request.propertyReference }}</span>
+            } @else {
+              <strong>{{ 'Demande générale' | t }}</strong>
+              <span>{{ 'Via le formulaire de contact' | t }}</span>
+            }
+          </div>
+        </div>
+
+        <footer class="request-card-foot">
+          <span class="request-date">
+            <app-icon name="calendar" [size]="12" />
+            {{ formatDateTime(request.createdAt) }}
+          </span>
+          @if (request.privateNote) {
+            <span class="note-dot" title="{{ 'Note privée' | t }}"><app-icon name="edit" [size]="12" /> {{ 'Note' | t }}</span>
+          }
+          <span class="request-open">{{ 'Ouvrir' | t }} <app-icon name="arrow-right" [size]="13" /></span>
+        </footer>
+      </article>
+    }
+  </div>
+
+  <div class="request-footer">
+    <span class="table-count">Page {{ page() + 1 }} sur {{ totalPages() || 1 }}</span>
+    <app-pagination [page]="page()" [totalPages]="totalPages()" (pageChange)="changePage($event)" />
+  </div>
+} @else {
+  <div class="empty-state request-empty">
+    <app-icon name="inbox" [size]="34" />
+    <h3>{{ 'Aucune demande pour ces critères' | t }}</h3>
+    <p class="mt-1">{{ 'Les nouvelles demandes envoyées depuis le site apparaîtront ici.' | t }}</p>
+    @if (filters.status || filters.q) {
+      <button type="button" class="btn btn-outline btn-sm mt-2" (click)="filters.status = null; filters.q = ''; applySearch()">
+        {{ 'Réinitialiser les filtres' | t }}
+      </button>
+    }
+  </div>
+}
+
+@if (selected(); as request) {
+  <div class="drawer-backdrop" (click)="close()"></div>
+  <aside class="request-drawer" role="dialog" aria-modal="true" aria-label="{{ 'Détail de la demande' | t }}">
+    <header class="drawer-head">
+      <div class="drawer-title">
+        <span class="request-card-avatar">{{ request.fullName.charAt(0).toUpperCase() }}</span>
+        <div>
+          <h3>{{ request.fullName }}</h3>
+          <span class="badge" [class]="statusClass(request.status)">{{ statusLabels[request.status] | t }}</span>
+        </div>
+      </div>
+      <button type="button" class="drawer-close" (click)="close()" aria-label="{{ 'Fermer' | t }}">
+        <app-icon name="close" [size]="19" />
+      </button>
+    </header>
+
+    <div class="drawer-body">
+      <div class="drawer-contact">
+        <a [href]="telUrl(request.phone)" class="drawer-contact-item">
+          <span class="drawer-contact-icon"><app-icon name="phone" [size]="16" /></span>
+          <span>
+            <small>{{ 'Téléphone' | t }}</small>
+            <strong>{{ request.phone }}</strong>
+          </span>
+        </a>
+        <span class="drawer-contact-item">
+          <span class="drawer-contact-icon"><app-icon name="calendar" [size]="16" /></span>
+          <span>
+            <small>{{ 'Reçue le' | t }}</small>
+            <strong>{{ formatDateTime(request.createdAt) }}</strong>
+          </span>
+        </span>
+      </div>
+
+      @if (request.propertyTitle) {
+        <div class="drawer-property">
+          @if (request.propertyImageUrl) {
+            <img [src]="mediaUrl(request.propertyImageUrl)" [alt]="request.propertyTitle" />
+          }
+          <div>
+            <span class="drawer-label">{{ 'Bien concerné' | t }}</span>
+            <strong>{{ request.propertyTitle }}</strong>
+            <span>Réf. {{ request.propertyReference }}</span>
+          </div>
+        </div>
+      } @else {
+        <div class="drawer-property drawer-property-general">
+          <span class="drawer-contact-icon"><app-icon name="inbox" [size]="18" /></span>
+          <div>
+            <span class="drawer-label">{{ 'Demande générale' | t }}</span>
+            <strong>{{ 'Envoyée via le formulaire de contact' | t }}</strong>
+          </div>
+        </div>
+      }
+
+      <section class="drawer-section">
+        <span class="drawer-label">{{ 'Message du client' | t }}</span>
+        <p class="drawer-message">{{ request.message }}</p>
+      </section>
+
+      <section class="drawer-section">
+        <span class="drawer-label">{{ 'Statut de traitement' | t }}</span>
+        <div class="status-buttons">
+          @for (status of statuses; track status) {
+            <button
+              type="button"
+              class="status-button"
+              [class.active]="request.status === status"
+              [class.status-button-new]="status === 'NOUVELLE'"
+              [class.status-button-progress]="status === 'EN_COURS'"
+              [class.status-button-done]="status === 'TRAITEE'"
+              (click)="changeStatus(request, status)"
+            >
+              {{ statusLabels[status] | t }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="drawer-section">
+        <span class="drawer-label">{{ 'Note privée' | t }}</span>
+        <textarea
+          rows="4"
+          placeholder="{{ 'Note interne visible uniquement par l’agence…' | t }}"
+          [ngModel]="noteDraft()"
+          (ngModelChange)="noteDraft.set($event)"
+        ></textarea>
+        <button
+          type="button"
+          class="btn btn-pine btn-sm note-save"
+          (click)="saveNote()"
+          [disabled]="savingNote()"
+        >
+          @if (savingNote()) {
+            <span class="spinner spinner-light"></span>
+            {{ 'Enregistrement…' | t }}
+          } @else {
+            <app-icon name="check" [size]="15" />
+            {{ 'Enregistrer la note' | t }}
+          }
+        </button>
+      </section>
+    </div>
+
+    <footer class="drawer-foot">
+      <a [href]="telUrl(request.phone)" class="btn btn-outline btn-sm">
+        <app-icon name="phone" [size]="15" />
+        {{ 'Appeler' | t }}
+      </a>
+      <a
+        [href]="whatsappHref(request.phone)"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-pine btn-sm"
+      >
+        <app-icon name="whatsapp" [size]="15" />
+        {{ 'WhatsApp' | t }}
+      </a>
+    </footer>
+  </aside>
+}

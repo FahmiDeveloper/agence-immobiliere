@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4EFE4"/>
+      <stop offset="1" stop-color="#E6DCC8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g fill="none" stroke="#B9AE97" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 420V270l150-110 150 110v150"/>
+    <path d="M330 420V310h140v110"/>
+  </g>
+  <path d="M400 210l-60 44" stroke="#C49A52" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="400" cy="196" r="13" fill="#C49A52"/>
+  <text x="400" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#8C8272" letter-spacing="3">AGENCE IMMO</text>
+</svg>

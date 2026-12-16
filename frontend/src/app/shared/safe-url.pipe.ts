@@ -1,0 +1,14 @@
+import { Pipe, PipeTransform, inject } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+
+@Pipe({ name: 'safeUrl' })
+export class SafeUrlPipe implements PipeTransform {
+  private readonly sanitizer = inject(DomSanitizer);
+
+  transform(value: string | null | undefined): SafeResourceUrl | null {
+    if (!value) {
+      return null;
+    }
+    return this.sanitizer.bypassSecurityTrustResourceUrl(value);
+  }
+}

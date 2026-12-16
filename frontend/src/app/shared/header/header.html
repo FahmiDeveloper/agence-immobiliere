@@ -1,0 +1,63 @@
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span class="topbar-address">
+      <app-icon name="pin" [size]="14" />
+      {{ settings().address }}@if (settings().city) {, {{ settings().city }}}
+    </span>
+    <div class="topbar-links">
+      <a [href]="telUrl(settings().phone)">
+        <app-icon name="phone" [size]="14" />
+        {{ settings().phone }}
+      </a>
+      <span class="topbar-hours">
+        <app-icon name="clock" [size]="14" />
+        {{ settings().hours }}
+      </span>
+      <app-language-switcher />
+    </div>
+  </div>
+</div>
+
+<header class="site-header" [class.scrolled]="scrolled()">
+  <div class="container nav-inner">
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <span class="brand-mark">
+        @if (settings().logoUrl) {
+          <img [src]="mediaUrl(settings().logoUrl)" [alt]="settings().agencyName" />
+        } @else {
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M7 42V23a17 17 0 0 1 34 0v19" stroke="currentColor" stroke-width="2.4" />
+            <path d="M16 42V25a8 8 0 0 1 16 0v17" stroke="currentColor" stroke-width="2" opacity=".55" />
+            <path d="M24 42V30" stroke="currentColor" stroke-width="2" opacity=".55" />
+            <circle cx="24" cy="12" r="2" fill="var(--gold)" />
+          </svg>
+        }
+      </span>
+      <span class="brand-text">
+        <strong>{{ settings().agencyName }}</strong>
+        <small>Immobilier · {{ settings().city || 'Médenine' }}</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" [class.open]="menuOpen()">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">{{ 'Accueil' | t }}</a>
+      <a routerLink="/biens" routerLinkActive="active" (click)="closeMenu()">{{ 'Nos biens' | t }}</a>
+      <a routerLink="/a-propos" routerLinkActive="active" (click)="closeMenu()">{{ 'À propos' | t }}</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">{{ 'Contact' | t }}</a>
+      <a routerLink="/admin/login" class="btn btn-outline btn-sm nav-admin" (click)="closeMenu()">
+        <app-icon name="key" [size]="15" />
+        {{ 'Espace agence' | t }}
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      class="menu-button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="{{ 'Ouvrir le menu' | t }}"
+      (click)="toggleMenu()"
+    >
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" [size]="22" />
+    </button>
+  </div>
+</header>

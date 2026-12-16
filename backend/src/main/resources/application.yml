@@ -35,10 +35,6 @@ app:
   upload-dir: ${UPLOAD_DIR:uploads}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200,http://127.0.0.1:4200}
-  # Compte gerant cree au premier demarrage s'il n'existe aucun compte.
-  manager-email: ${MANAGER_EMAIL:gerant@agence-immo.tn}
-  manager-password: ${MANAGER_PASSWORD:gerant123}
-  manager-name: ${MANAGER_NAME:Gerant}
 
 springdoc:
   swagger-ui:

@@ -1,0 +1,183 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs">
+      <a routerLink="/">{{ 'Accueil' | t }}</a>
+      <span>/</span>
+      {{ 'Contact' | t }}
+    </nav>
+    <span class="eyebrow mt-2">{{ 'Restons en contact' | t }}</span>
+    <h1>{{ 'Parlons de votre projet.' | t }}</h1>
+    <p>
+      {{ 'Une question sur un bien, une recherche spécifique ou une estimation ? Notre équipe vous répond du lundi au samedi.' | t }}
+    </p>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <div class="info-card">
+        <span class="info-icon"><app-icon name="phone" [size]="20" /></span>
+        <div>
+          <span class="info-label">{{ 'Téléphone' | t }}</span>
+          <a [href]="telUrl(settings().phone)" class="info-value">{{ settings().phone }}</a>
+          <p>{{ 'Appels du lundi au samedi' | t }}</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon info-icon-wa"><app-icon name="whatsapp" [size]="20" /></span>
+        <div>
+          <span class="info-label">{{ 'WhatsApp' | t }}</span>
+          <a
+            class="info-value"
+            [href]="whatsappUrl(settings().whatsapp, 'Bonjour Agence Immo, je souhaite avoir des informations.')"
+            target="_blank"
+            rel="noopener"
+          >
+            {{ settings().whatsapp }}
+          </a>
+          <p>{{ 'Réponse rapide, photos et visites' | t }}</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon"><app-icon name="mail" [size]="20" /></span>
+        <div>
+          <span class="info-label">{{ 'E-mail' | t }}</span>
+          <a [href]="'mailto:' + settings().email" class="info-value">{{ settings().email }}</a>
+          <p>{{ 'Pour vos demandes détaillées' | t }}</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon"><app-icon name="pin" [size]="20" /></span>
+        <div>
+          <span class="info-label">{{ 'Agence' | t }}</span>
+          <strong class="info-value">{{ settings().address }}</strong>
+          @if (settings().city) {
+            <p>{{ settings().city }}, Tunisie</p>
+          }
+        </div>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon"><app-icon name="clock" [size]="20" /></span>
+        <div>
+          <span class="info-label">{{ 'Horaires' | t }}</span>
+          <strong class="info-value">{{ settings().hours }}</strong>
+          <p>{{ 'Fermé le dimanche' | t }}</p>
+        </div>
+      </div>
+
+      <div class="agency-note">
+        <app-icon name="shield" [size]="18" />
+        <p>
+          {{ 'Vos coordonnées restent confidentielles. Nous ne partageons jamais vos informations avec des tiers.' | t }}
+        </p>
+      </div>
+    </div>
+
+    <div class="contact-form-card">
+      @if (submitted()) {
+        <div class="form-success">
+          <span class="form-success-icon"><app-icon name="check" [size]="24" /></span>
+          <h2>{{ 'Message bien reçu !' | t }}</h2>
+          <p>
+            Merci {{ form.fullName }}. Un conseiller Agence Immo vous recontactera
+            rapidement au {{ form.phone }}.
+          </p>
+          <div class="form-success-actions">
+            <button type="button" class="btn btn-outline" (click)="reset()">{{ 'Envoyer un autre message' | t }}</button>
+            <a routerLink="/biens" class="btn btn-pine">{{ 'Voir nos biens' | t }}</a>
+          </div>
+        </div>
+      } @else {
+        <div class="form-head">
+          <span class="eyebrow">{{ 'Écrivez-nous' | t }}</span>
+          <h2>{{ 'Une demande, une question ?' | t }}</h2>
+          <p>{{ 'Remplissez le formulaire, nous vous répondons sous 24h ouvrées.' | t }}</p>
+        </div>
+
+        <form (ngSubmit)="submit()">
+          <div class="form-grid">
+            <div class="field">
+              <label for="c-name">{{ 'Nom complet *' | t }}</label>
+              <input
+                id="c-name"
+                name="fullName"
+                type="text"
+                autocomplete="name"
+                placeholder="{{ 'Votre nom et prénom' | t }}"
+                [(ngModel)]="form.fullName"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="c-phone">{{ 'Téléphone *' | t }}</label>
+              <input
+                id="c-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                placeholder="+216 …"
+                [(ngModel)]="form.phone"
+                required
+              />
+            </div>
+            <div class="field span-2">
+              <label for="c-message">{{ 'Votre message *' | t }}</label>
+              <textarea
+                id="c-message"
+                name="message"
+                rows="6"
+                placeholder="{{ 'Décrivez votre projet : type de bien, ville, budget, délais…' | t }}"
+                [(ngModel)]="form.message"
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          @if (errorMessage()) {
+            <p class="field-error mb-2">{{ errorMessage() }}</p>
+          }
+
+          <button type="submit" class="btn btn-pine btn-block" [disabled]="submitting()">
+            @if (submitting()) {
+              <span class="spinner spinner-light"></span>
+              {{ 'Envoi en cours…' | t }}
+            } @else {
+              {{ 'Envoyer mon message' | t }}
+              <app-icon name="arrow-right" [size]="17" />
+            }
+          </button>
+          <p class="form-legal">
+            {{ '* Champs obligatoires. En envoyant ce formulaire, vous acceptez d’être contacté par notre agence concernant votre demande.' | t }}
+          </p>
+        </form>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="map-section">
+  <div class="container">
+    <div class="map-head">
+      <div>
+        <span class="eyebrow">{{ 'Nous trouver' | t }}</span>
+        <h2 class="section-title">{{ 'L’agence Agence Immo' | t }}</h2>
+      </div>
+      <p class="muted">
+        {{ settings().address }}@if (settings().city) {, {{ settings().city }} }
+      </p>
+    </div>
+    <div class="map-frame">
+      <iframe
+        [src]="mapUrl() | safeUrl"
+        title="{{ 'Localisation de l’agence Agence Immo' | t }}"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </div>
+</section>

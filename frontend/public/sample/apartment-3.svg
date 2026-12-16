@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Residence contemporaine avec terrasses">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cae6ee"/>
+      <stop offset="1" stop-color="#f8f0df"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf6ec"/>
+      <stop offset="1" stop-color="#e6d5ba"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3cfae"/>
+      <stop offset="1" stop-color="#cdb592"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="230" cy="150" r="62" fill="#f5d69f" opacity=".8"/>
+  <rect y="580" width="1200" height="220" fill="url(#ground)"/>
+
+  <g>
+    <rect x="300" y="250" width="640" height="330" fill="url(#wall)"/>
+    <rect x="300" y="250" width="640" height="14" fill="#c8ad86"/>
+    <rect x="300" y="400" width="640" height="12" fill="#e3d1b6"/>
+    <rect x="660" y="250" width="280" height="150" fill="#f1e4ce"/>
+
+    <g fill="#335a60">
+      <rect x="340" y="296" width="110" height="76"/>
+      <rect x="480" y="296" width="110" height="76"/>
+      <rect x="700" y="296" width="90" height="76"/>
+      <rect x="820" y="296" width="90" height="76"/>
+      <rect x="340" y="438" width="110" height="76"/>
+      <rect x="480" y="438" width="110" height="76"/>
+      <rect x="700" y="438" width="90" height="76"/>
+      <rect x="820" y="438" width="90" height="76"/>
+    </g>
+    <g fill="#a7d6da" opacity=".42">
+      <rect x="350" y="306" width="36" height="56"/>
+      <rect x="490" y="306" width="36" height="56"/>
+      <rect x="710" y="306" width="26" height="56"/>
+      <rect x="830" y="306" width="26" height="56"/>
+      <rect x="350" y="448" width="36" height="56"/>
+      <rect x="490" y="448" width="36" height="56"/>
+      <rect x="710" y="448" width="26" height="56"/>
+      <rect x="830" y="448" width="26" height="56"/>
+    </g>
+    <rect x="590" y="296" width="46" height="242" fill="#3a5f66"/>
+    <rect x="600" y="306" width="12" height="222" fill="#8fc4c8" opacity=".35"/>
+
+    <g fill="#7c6448">
+      <rect x="300" y="524" width="640" height="10"/>
+      <rect x="320" y="534" width="600" height="46" fill="#b99f7c"/>
+    </g>
+    <g stroke="#7c6448" stroke-width="5" opacity=".6">
+      <path d="M350 534v46M430 534v46M510 534v46M590 534v46M670 534v46M750 534v46M830 534v46M890 534v46"/>
+    </g>
+  </g>
+
+  <g>
+    <rect x="340" y="220" width="180" height="14" rx="4" fill="#8f7759"/>
+    <g stroke="#8f7759" stroke-width="6">
+      <path d="M362 220v-48M412 220v-48M462 220v-48M500 220v-48"/>
+    </g>
+    <rect x="700" y="212" width="200" height="12" rx="4" fill="#8f7759"/>
+    <g stroke="#8f7759" stroke-width="6">
+      <path d="M722 212v-44M772 212v-44M822 212v-44M872 212v-44"/>
+    </g>
+  </g>
+
+  <g>
+    <path d="M150 800V640c0-30 12-52 28-52 16 0 28 22 28 52v160z" fill="#8b7455"/>
+    <g fill="#377a5c">
+      <path d="M178 610c-46-28-80-16-102 2 30 2 44 12 102 8z"/>
+      <path d="M178 606c44-30 80-20 102-6-28 6-42 18-102 18z"/>
+      <path d="M176 594c-12-48 0-82 18-104-2 36 6 58-18 104z"/>
+    </g>
+  </g>
+  <g fill="#bda684">
+    <rect x="980" y="650" width="140" height="9" rx="4"/>
+    <rect x="990" y="676" width="110" height="9" rx="4"/>
+  </g>
+</svg>

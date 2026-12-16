@@ -1,154 +1,288 @@
-# Agence Immobilière — Site public + espace d'administration
+# Agence Immo — Application complète
 
-Projet complet livré à partir du cahier des charges « Agence Immobilière » :
+Application de gestion et de vitrine pour **l'Agence Immo** (Médenine, Tunisie).
 
-- **Frontend Angular** (responsive, français) : accueil avec recherche, liste des biens filtrable/triable, fiche bien (galerie plein écran, carte, WhatsApp avec référence, partage, formulaire, biens similaires), page À propos & contact avec carte.
-- **Backend Spring Boot 3** (Java 21, API REST sécurisée JWT) : biens et photos (max 15, photo principale, glisser-déposer), demandes clients, tableau de bord, téléversement de photos.
-- **Base de données PostgreSQL** avec migrations Flyway automatiques (+ `database/schema.sql` pour lecture manuelle).
+- **Frontend** : Angular 22 (standalone, signals, zoneless), design responsive en français.
+- **Backend** : Spring Boot 3.5 / Java 21, API REST sécurisée par JWT.
+- **Base de données** : PostgreSQL 14+ avec migrations Flyway.
+- **Stockage photos** : dossier local `uploads/` servi par le backend.
 
-Le nom de l'agence, la ville, les coordonnées, les textes et les biens/photos initiaux sont des **valeurs d'exemple modifiables sans code** depuis l'administration.
+---
 
-## Ouvrir dans Visual Studio Code
+## 1. Contenu du projet
 
-```powershell
-code "C:\Users\abcde\Documents\Default Project\agence-immobiliere"
+```
+agence-immo/
+├── backend/                 API Spring Boot (Maven wrapper inclus)
+│   ├── src/main/java/tn/agenceimmo/backend/
+│   ├── src/main/resources/db/migration/     V1 schema + V2 données de démo
+│   ├── src/main/resources/static/sample/    Images SVG de démonstration
+│   └── mvnw / mvnw.cmd
+├── frontend/                Application Angular
+│   └── src/app/
+│       ├── public/          Site vitrine (accueil, biens, détail, à propos, contact)
+│       ├── admin/           Espace agence sécurisé
+│       ├── core/            Services, modèles, guards, intercepteurs
+│       └── shared/          Header, footer, cartes, icônes, pagination…
+├── database/                Documentation de la base
+├── docker-compose.yml       PostgreSQL prêt à l'emploi
+└── README.md
 ```
 
-Les tâches VS Code (Terminal → Run Task) sont préconfigurées : `db: start (docker)`, `backend: run`, `frontend: install`, `frontend: start`, `frontend: build`, `backend: test`.
+---
 
-## Prérequis
+## 2. Prérequis
 
-| Outil | Version |
+| Outil | Version conseillée |
 |---|---|
-| JDK | 21 |
-| Node.js + npm | 20+ |
-| PostgreSQL | 14+ **ou** Docker (recommandé pour démarrer vite) |
+| Java JDK | 21 |
+| Node.js | 20 ou plus (testé avec 24) |
+| npm | 10 ou plus |
+| PostgreSQL | 14 ou plus (ou Docker) |
+| Docker Desktop | facultatif, pour la base |
 
-Aucun Maven à installer : le backend utilise le wrapper (`backend\mvnw.cmd`).
+Maven n'est pas nécessaire : le wrapper `mvnw.cmd` (Windows) / `./mvnw` (macOS/Linux) est fourni.
 
-## 1) Démarrer PostgreSQL
+---
 
-**Option A — Docker (recommandé) :**
+## 3. Démarrage rapide
 
-```powershell
+### 3.1 Base de données
+
+**Option A — Docker (recommandé)**
+
+```bash
 docker compose up -d
 ```
 
-Cela démarre PostgreSQL sur le port `5432` avec :
+PostgreSQL démarre sur le port `5432` avec :
+
 - base : `agence_immo`
 - utilisateur : `agence`
 - mot de passe : `agence`
 
-**Option B — PostgreSQL local installé :**
+**Option B — PostgreSQL local**
+
+Créez la base et l'utilisateur :
 
 ```sql
 CREATE USER agence WITH PASSWORD 'agence';
 CREATE DATABASE agence_immo OWNER agence;
 ```
 
-## 2) Démarrer le backend (port 8080)
+Les tables et les données de démonstration sont créées automatiquement par Flyway au premier démarrage du backend.
+
+### 3.2 Backend
 
 ```powershell
 cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
-Au premier démarrage, Flyway crée les tables et le contenu initial (paramètres de l'agence, 6 biens d'exemple avec photos), puis le compte **gérant** est créé automatiquement.
+Sur macOS / Linux :
 
-Documentation API (Swagger) : http://localhost:8080/swagger-ui.html
+```bash
+cd backend
+./mvnw spring-boot:run
+```
 
-## 3) Démarrer le frontend (port 4200)
+- API : <http://localhost:8080>
+- Documentation Swagger : <http://localhost:8080/swagger-ui.html>
+- Les photos envoyées sont enregistrées dans `backend/uploads/`.
+
+Variables d'environnement utiles (facultatives) :
+
+| Variable | Défaut |
+|---|---|
+| `DB_URL` | `jdbc:postgresql://localhost:5432/agence_immo` |
+| `DB_USERNAME` | `agence` |
+| `DB_PASSWORD` | `agence` |
+| `SERVER_PORT` | `8080` |
+| `JWT_SECRET` | valeur de développement à remplacer en production |
+| `UPLOAD_DIR` | `uploads` |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:4200,http://127.0.0.1:4200` |
+
+> Si le port `8080` est déjà occupé sur votre machine, démarrez le backend avec `$env:SERVER_PORT='8081'` puis remplacez `apiUrl` par `http://localhost:8081` dans `frontend/src/environments/environment.ts`.
+
+### 3.3 Frontend
 
 ```powershell
 cd frontend
-npm install        # une seule fois
-npm start
+npm.cmd install
+npm.cmd start
 ```
 
-- Site public : http://localhost:4200/
-- Administration : http://localhost:4200/admin/login (raccourci : `/login`, bouton **🔒 Connexion** en haut à droite du site)
+Sur macOS / Linux : `npm install` puis `npm start`.
 
-## Comptes d'administration
+- Site public : <http://localhost:4200>
+- Espace agence : <http://localhost:4200/admin/login>
 
-| Rôle | Email | Mot de passe |
+Le frontend appelle l'API sur `http://localhost:8080` (voir `src/environments/environment.ts`).
+
+---
+
+## 4. Comptes de démonstration
+
+| Rôle | E-mail | Mot de passe |
 |---|---|---|
-| Gérant (initial, à changer) | `gerant@agence-immo.tn` | `gerant123` |
-| Employé (créé par le gérant dans « Comptes ») | ex. `employe@agence-immo.tn` | choisi par le gérant |
+| Gérante (MANAGER) | `gerant@agence-immo.tn` | `AgenceImmo2026!` |
+| Employé (EMPLOYEE) | `employe@agence-immo.tn` | `Employe2026!` |
 
-- **Maximum 2 comptes** (gérant + un employé), conformément au cahier des charges (A10).
-- L'**employé** gère les biens (création, modification, photos, statuts) et les demandes, mais **ne peut ni supprimer un bien, ni modifier les paramètres de l'agence, ni gérer les comptes** (blocage côté interface **et** côté serveur, `403`).
-- Après connexion : le gérant arrive sur le **tableau de bord**, l'employé directement sur **Biens**.
-- Changez le mot de passe du gérant après la première connexion, avant la mise en production.
+> Ces comptes sont créés par la migration `V2__seed_demo.sql`. Modifiez les mots de passe avant toute mise en production.
 
-## Correspondance avec le cahier des charges
+### Droits
 
-**Site public**
-- Accueil : nom/logo, photo d'en-tête, biens à la une, recherche rapide (achat/location + ville), bouton « Voir nos biens ».
-- Liste des biens : cartes avec photo principale, prix (DT, `/mois` en location), localisation, surface (m²), nombre de pièces, badge de statut.
-- Filtres **et tri** (V1) : offre (vente/location), type (appartement, maison, villa, terrain, local commercial), ville, fourchette de prix, pièces minimum, recherche libre ; tri par prix ou nouveauté (ou surface). L'URL reflète la recherche pour le partage.
-- Fiche bien : galerie **plein écran** avec navigation, prix, surface/pièces/chambres/sdb/étage, équipements, description, carte + itinéraire, bouton WhatsApp avec **message contenant la référence**, bouton Appeler, partage WhatsApp/Facebook (aperçu photo + titre + prix via Open Graph), formulaire de demande intégré, **biens similaires** en bas de fiche (V7).
-- À propos & contact : présentation, téléphone cliquable, WhatsApp, adresse, horaires, carte Google Maps, formulaire « être rappelé ».
-- Bouton WhatsApp flottant sur toutes les pages.
-- SEO de base par page et par bien (titre, description, Open Graph avec la photo du bien).
+| Action | Gérante | Employé |
+|---|:---:|:---:|
+| Créer / modifier un bien | ✅ | ✅ |
+| Ajouter / réordonner / supprimer des photos | ✅ | ✅ |
+| Publier, masquer, mettre à la une | ✅ | ✅ |
+| **Supprimer un bien** | ✅ | ❌ |
+| Gérer les demandes clients et notes privées | ✅ | ✅ |
+| **Modifier les paramètres de l'agence** | ✅ | ❌ |
+| **Créer un compte employé** | ✅ | ❌ |
+| **Supprimer le compte employé** | ✅ | ❌ |
 
-**Administration** (`/admin/login`, JWT, utilisable sur téléphone)
-- Tableau de bord : biens par statut (disponibles, réservés, vendus/loués, brouillons), nouvelles demandes, biens les plus consultés (compteur de vues réel), dernières demandes.
-- Biens : création/modification/suppression (gérant), **jusqu'à 15 photos** par bien avec téléversement multiple ou par URL, **choix de la photo principale** (★), **réordonnancement par glisser-déposer**, changement de statut en un clic (disponible/réservé/vendu/loué), masquage sans suppression (brouillon), mise en avant sur l'accueil.
-  - Un bien **vendu/loué disparaît de la liste publique**, mais sa fiche reste accessible via les liens déjà partagés (A4).
-- Demandes clients : liste filtrable (nouvelle/en cours/traitée), bien concerné avec sa référence, téléphone cliquable, bouton WhatsApp vers le client, note privée (ex. « rappelé le 12/11 »), suppression.
-- Informations de l'agence (gérant) : téléphone, WhatsApp, adresse, horaires, texte « À propos », logo, réseaux, requête de la carte.
+> Conformément au cahier des charges, la connexion est limitée à **2 comptes au total** : un gérant et un employé. Seule la gérante gère les comptes ; le compte gérant est protégé.
 
-## Base de données
+---
 
-`backend/src/main/resources/db/migration/` (appliquées automatiquement) :
+## 5. Fonctionnalités
 
-| Migration | Contenu |
-|---|---|
-| `V1__init.sql` | Tables : `app_user`, `agence_settings`, `bien`, `photo_bien`, `demande` |
-| `V2__seed.sql` | Paramètres d'exemple, 6 biens (vente/location) avec photos Unsplash |
+### Site public (français, anglais, arabe, responsive)
 
-Les photos téléversées en administration sont stockées dans `backend/uploads/` et servies sur `/uploads/**`.
+- Sélecteur de langue dans l'en-tête public et dans la barre supérieure de l'espace agence : **Français / English / العربية**.
+- Le choix est mémorisé dans le navigateur ; l'arabe bascule automatiquement le site en RTL (`dir="rtl"`).
+- Toutes les libellés et messages de l'interface (site public + administration) sont traduits. Le contenu saisi par l'agence (biens, paramètres, textes de présentation) reste dans la langue dans laquelle il a été saisi.
 
-## Variables d'environnement (backend)
+- Accueil : logo, photo d'en-tête, recherche rapide, biens à la une, chiffres clés, présentation, témoignages, appel à l'action.
+- Liste des biens : cartes avec photo, titre, prix en DT, localisation, surface et pièces.
+- Filtres : vente / location, type de bien, ville, budget min/max, nombre de pièces minimum.
+- Tri : plus récents, prix croissant/décroissant, surface.
+- Fiche bien : galerie avec lightbox, description, caractéristiques, carte, biens similaires, compteur de vues.
+- Contact WhatsApp prérempli avec la référence du bien.
+- Formulaire de demande de visite / renseignement.
+- Pages À propos et Contact (coordonnées, horaires, carte, formulaire).
+- Bouton WhatsApp flottant, SEO de base et Open Graph.
 
-| Variable | Défaut | Usage |
+### Espace agence sécurisé
+
+- Connexion JWT sécurisée, limitée à 2 comptes au total (un gérant + un employé).
+- Tableau de bord : nombre de biens, brouillons, biens masqués, demandes nouvelles, vues cumulées, biens les plus consultés.
+- Gestion des biens : création, modification, statut (disponible / réservé / vendu / loué), publication, masquage, mise à la une.
+- Jusqu'à 15 photos par bien, choix de la photo principale, réordonnancement par glisser-déposer ou flèches.
+- Demandes clients : statut (nouvelle / en cours / traitée), note privée, appel et WhatsApp directs.
+- Paramètres de l'agence : nom, slogan, présentation, téléphone, WhatsApp, e-mail, adresse, horaires, logo, coordonnées GPS, réseaux sociaux.
+- Gestion des comptes : la gérante crée ou supprime le compte employé (2 comptes maximum au total).
+
+### Règles métier importantes
+
+- Un bien visible publiquement est `published = true`, `hidden = false` et `status` parmi `DISPONIBLE` / `RESERVE`.
+- Les biens `VENDU` / `LOUE` restent consultables par lien direct mais n'apparaissent plus dans les listes.
+- Un bien masqué ou en brouillon renvoie une page 404 côté public.
+- Le compteur de vues s'incrémente à chaque consultation de la fiche publique.
+- Marquer un bien vendu ou loué retire automatiquement sa mise à la une.
+
+---
+
+## 6. Principaux points d'entrée API
+
+| Méthode | URL | Description |
 |---|---|---|
-| `DB_URL` | `jdbc:postgresql://localhost:5432/agence_immo` | URL PostgreSQL |
-| `DB_USERNAME` / `DB_PASSWORD` | `agence` / `agence` | Identifiants BDD |
-| `JWT_SECRET` | valeur de développement | **À changer en production** (longue chaîne aléatoire) |
-| `JWT_EXPIRATION_HOURS` | `12` | Durée de session admin |
-| `CORS_ALLOWED_ORIGINS` | `http://localhost:4200` | Origines autorisées (domaine public en production) |
-| `UPLOAD_DIR` | `uploads` | Dossier des photos téléversées |
-| `MANAGER_EMAIL` / `MANAGER_PASSWORD` / `MANAGER_NAME` | `gerant@…` / `gerant123` / `Gerant` | Compte gérant créé au premier démarrage |
+| `POST` | `/api/auth/login` | Connexion |
+| `GET` | `/api/auth/me` | Profil courant |
+| `GET` | `/api/public/properties` | Recherche publique |
+| `GET` | `/api/public/properties/featured` | Biens à la une |
+| `GET` | `/api/public/properties/{id}` | Détail public |
+| `GET` | `/api/public/properties/{id}/similar` | Biens similaires |
+| `GET` | `/api/public/settings` | Paramètres publics |
+| `POST` | `/api/public/requests` | Envoyer une demande |
+| `GET` | `/api/admin/properties` | Liste admin |
+| `POST` | `/api/admin/properties` | Créer un bien |
+| `PUT` | `/api/admin/properties/{id}` | Modifier un bien |
+| `PATCH` | `/api/admin/properties/{id}/status` | Changer le statut |
+| `PATCH` | `/api/admin/properties/{id}/flags` | Publier / masquer / une |
+| `DELETE` | `/api/admin/properties/{id}` | Supprimer (gérante uniquement) |
+| `POST` | `/api/admin/properties/{id}/images` | Ajouter une photo |
+| `PUT` | `/api/admin/properties/{id}/images/order` | Réordonner les photos |
+| `GET` | `/api/admin/requests` | Demandes clients |
+| `PATCH` | `/api/admin/requests/{id}` | Statut / note privée |
+| `GET` | `/api/admin/settings` | Paramètres admin |
+| `PUT` | `/api/admin/settings` | Enregistrer (gérante) |
+| `POST` | `/api/admin/settings/logo` | Logo (gérante) |
+| `GET` | `/api/admin/dashboard` | Statistiques |
+| `GET` | `/api/admin/users` | Comptes (gérante) |
+| `POST` | `/api/admin/users` | Créer un employé (gérante, 2 comptes max) |
+| `DELETE` | `/api/admin/users/{id}` | Supprimer le compte employé (gérante) |
 
-Frontend production : `frontend/src/environments/environment.production.ts` → `apiUrl` (URL publique du backend). Puis `npm run build` et héberger `frontend/dist/frontend/browser`.
+La documentation interactive complète est disponible sur `/swagger-ui.html`.
 
-## Structure du projet
+---
 
+## 7. Base de données
+
+Les migrations Flyway se trouvent dans `backend/src/main/resources/db/migration/` :
+
+- `V1__schema.sql` : tables `users`, `properties`, `property_images`, `client_requests`, `agency_settings`.
+- `V2__seed_demo.sql` : comptes, paramètres de l'agence, 12 biens, photos et demandes de démonstration.
+
+Pour repartir de zéro :
+
+```sql
+DROP SCHEMA public CASCADE;
+CREATE SCHEMA public;
 ```
-agence-immobiliere/
-├─ docker-compose.yml          PostgreSQL 16
-├─ database/schema.sql         Schéma + données initiales (lecture)
-├─ backend/                    Spring Boot 3.5 / Java 21
-│  ├─ src/main/java/tn/agenceimmo/backend/
-│  │  ├─ model/ repository/ dto/ security/ (JWT) controller/ config/
-│  └─ src/main/resources/db/migration/   Flyway V1→V2
-└─ frontend/                   Angular 22 (standalone)
-   └─ src/app/
-      ├─ public/    Accueil, liste biens + filtres, fiche bien, contact
-      ├─ admin/     Login, dashboard, biens + photos, demandes, agence, comptes
-      ├─ core/      Services API/auth/admin, guards, intercepteurs, SEO
-      └─ shared/    Header, footer, bouton WhatsApp, carte bien
+
+Puis redémarrez le backend : Flyway recrée et réinitialise les données.
+
+Plus de détails : [`database/README.md`](database/README.md).
+
+---
+
+## 8. Ouvrir dans VS Code
+
+```powershell
+code .
 ```
 
-## À personnaliser pour la vraie agence
+Des configurations sont fournies dans `.vscode/` :
 
-1. Administration → **Informations de l'agence** : nom, ville, téléphone, WhatsApp, adresse, horaires, à propos, logo, réseaux.
-2. Administration → **Biens** : remplacer les 6 biens d'exemple par les vrais biens (prix DT, statuts, photos réelles, mise en avant).
-3. Administration → **Comptes** : mot de passe du gérant + création du compte employé.
-4. Production : `JWT_SECRET` fort, `CORS_ALLOWED_ORIGINS` = domaine public, `apiUrl` de production, HTTPS et sauvegarde automatique PostgreSQL (cf. section 5 du cahier des charges).
+- `launch.json` : lancer le backend Java et le frontend Chrome.
+- `tasks.json` : tâches `backend: run`, `frontend: start`, `frontend: build`.
+- `extensions.json` : extensions recommandées (Java, Angular, ESLint, Prettier).
 
-## Vérification effectuée
+Extensions minimales :
 
-- Backend compilé (`mvnw package`, `mvnw test`) et **testé en conditions réelles** sur PostgreSQL : migrations Flyway, liste publique filtrable/triable, fiche et biens similaires, création de demande, connexions gérant/employé, tableau de bord, limite de 2 comptes, blocage employé (`403` suppression de bien et paramètres), création de bien avec référence automatique (`REF-0009`), **limite de 15 photos** (16ᵉ refusée), réordonnancement + photo principale persistés, téléversement d'image, bien vendu retiré de la liste mais fiche toujours accessible.
-- Frontend compilé en production (`npm run build`) et servi en développement (`npm start`, port 4200) : HTTP 200.
+- Extension Pack for Java (Microsoft)
+- Angular Language Service
+- Prettier
+
+---
+
+## 9. Mise en production (résumé)
+
+1. Définir un `JWT_SECRET` long et aléatoire.
+2. Changer les mots de passe des comptes de démonstration.
+3. Configurer une base PostgreSQL dédiée et un utilisateur restreint.
+4. Construire le frontend : `npm.cmd run build` (le fichier `environment.production.ts` est utilisé automatiquement).
+5. Servir `frontend/dist/frontend/browser` derrière un serveur web et proxyfier `/api`, `/uploads` et `/sample` vers le backend.
+6. Sauvegarder régulièrement la base et le dossier `uploads/`.
+7. Activer HTTPS et restreindre `CORS_ALLOWED_ORIGINS` au domaine réel.
+
+---
+
+## 10. Scripts utiles
+
+| Dossier | Commande | Rôle |
+|---|---|---|
+| `backend` | `.\mvnw.cmd spring-boot:run` | Démarrer l'API |
+| `backend` | `.\mvnw.cmd test` | Tests backend |
+| `backend` | `.\mvnw.cmd clean package` | Construire le JAR |
+| `frontend` | `npm.cmd start` | Serveur de développement |
+| `frontend` | `npm.cmd run build` | Build de production |
+| racine | `docker compose up -d` | Démarrer PostgreSQL |
+| racine | `docker compose down` | Arrêter PostgreSQL |
+
+---
+
+© 2026 Agence Immo — Médenine, Tunisie.

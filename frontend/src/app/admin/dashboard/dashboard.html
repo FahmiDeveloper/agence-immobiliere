@@ -1,0 +1,223 @@
+@if (loading()) {
+  <div class="dashboard-loading">
+    @for (item of [1, 2, 3, 4]; track item) {
+      <div class="skeleton dashboard-skeleton"></div>
+    }
+  </div>
+} @else if (error() || !dashboard()) {
+  <div class="empty-state">
+    <h3>{{ 'Impossible de charger le tableau de bord' | t }}</h3>
+    <p class="mt-1">{{ 'Vérifiez que le serveur est démarré, puis réessayez.' | t }}</p>
+    <button type="button" class="btn btn-pine btn-sm mt-2" (click)="load()">{{ 'Réessayer' | t }}</button>
+  </div>
+} @else {
+  @let data = dashboard()!;
+
+  <section class="welcome">
+    <div>
+      <span class="eyebrow">{{ 'Espace agence' | t }}</span>
+      <h2>{{ greeting() }}, {{ user()?.fullName?.split(' ')?.[0] }} 👋</h2>
+      <p>{{ 'Voici l’activité de l’agence en un coup d’œil.' | t }}</p>
+    </div>
+    <div class="welcome-actions">
+      <a routerLink="/admin/biens/nouveau" class="btn btn-pine btn-sm">
+        <app-icon name="plus" [size]="16" />
+        {{ 'Ajouter un bien' | t }}
+      </a>
+      <a routerLink="/admin/demandes" class="btn btn-outline btn-sm">
+        <app-icon name="inbox" [size]="16" />
+        {{ 'Voir les demandes' | t }}
+      </a>
+    </div>
+  </section>
+
+  <section class="stat-grid">
+    <article class="stat-card">
+      <span class="stat-icon stat-icon-pine"><app-icon name="building" [size]="20" /></span>
+      <div class="stat-body">
+        <span class="stat-label">{{ 'Biens au total' | t }}</span>
+        <strong>{{ data.totalProperties }}</strong>
+        <span class="stat-hint">{{ data.availableProperties }} disponibles · {{ data.reservedProperties }} réservé{{ data.reservedProperties > 1 ? 's' : '' }}</span>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-icon stat-icon-success"><app-icon name="eye" [size]="20" /></span>
+      <div class="stat-body">
+        <span class="stat-label">{{ 'Biens publiés' | t }}</span>
+        <strong>{{ data.publishedProperties }}</strong>
+        <span class="stat-hint">{{ data.draftProperties }} brouillon{{ data.draftProperties > 1 ? 's' : '' }} · {{ data.hiddenProperties }} masqué{{ data.hiddenProperties > 1 ? 's' : '' }}</span>
+      </div>
+    </article>
+
+    <article class="stat-card stat-card-highlight">
+      <span class="stat-icon stat-icon-gold"><app-icon name="inbox" [size]="20" /></span>
+      <div class="stat-body">
+        <span class="stat-label">{{ 'Nouvelles demandes' | t }}</span>
+        <strong>{{ data.newRequests }}</strong>
+        <span class="stat-hint">{{ data.totalRequests }} demandes au total</span>
+      </div>
+      <a routerLink="/admin/demandes" class="stat-link">
+        {{ 'Traiter' | t }}
+        <app-icon name="arrow-right" [size]="14" />
+      </a>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-icon stat-icon-info"><app-icon name="trending" [size]="20" /></span>
+      <div class="stat-body">
+        <span class="stat-label">{{ 'Vues cumulées' | t }}</span>
+        <strong>{{ data.totalViews }}</strong>
+        <span class="stat-hint">{{ 'sur l’ensemble des annonces' | t }}</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="dashboard-columns">
+    <div class="dash-panel">
+      <header class="dash-panel-head">
+        <div>
+          <h3>{{ 'Biens les plus consultés' | t }}</h3>
+          <p>{{ 'Les annonces qui attirent le plus de visiteurs.' | t }}</p>
+        </div>
+        <a routerLink="/admin/biens" class="dash-link">{{ 'Tous les biens' | t }}</a>
+      </header>
+
+      @if (data.topViewed.length) {
+        <ul class="top-list">
+          @for (property of data.topViewed; track property.id; let index = $index) {
+            <li>
+              <span class="top-rank">{{ index + 1 }}</span>
+              <img
+                class="top-thumb"
+                [src]="mediaUrl(property.mainImageUrl)"
+                [alt]="property.title"
+                (error)="$any($event.target).src = 'placeholder.svg'"
+              />
+              <div class="top-info">
+                <a [routerLink]="['/admin/biens', property.id, 'modifier']">{{ property.title }}</a>
+                <span>{{ property.city }} · {{ formatPrice(property.price, property.offerType) }}</span>
+              </div>
+              <span class="top-views">
+                <app-icon name="eye" [size]="14" />
+                {{ property.viewCount ?? '—' }}
+              </span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="dash-empty">{{ 'Aucune vue enregistrée pour le moment.' | t }}</p>
+      }
+    </div>
+
+    <div class="dash-panel">
+      <header class="dash-panel-head">
+        <div>
+          <h3>{{ 'Demandes récentes' | t }}</h3>
+          <p>{{ 'Les dernières demandes reçues depuis le site.' | t }}</p>
+        </div>
+        <a routerLink="/admin/demandes" class="dash-link">{{ 'Tout voir' | t }}</a>
+      </header>
+
+      @if (data.recentRequests.length) {
+        <ul class="request-list">
+          @for (request of data.recentRequests; track request.id) {
+            <li>
+              <span class="request-avatar">{{ request.fullName.charAt(0).toUpperCase() }}</span>
+              <div class="request-info">
+                <div class="request-top">
+                  <strong>{{ request.fullName }}</strong>
+                  <span
+                    class="badge"
+                    [class.badge-info]="request.status === 'NOUVELLE'"
+                    [class.badge-warning]="request.status === 'EN_COURS'"
+                    [class.badge-success]="request.status === 'TRAITEE'"
+                  >
+                    {{ requestLabels[request.status] | t }}
+                  </span>
+                </div>
+                <span class="request-property">
+                  {{ request.propertyReference ? 'Réf. ' + request.propertyReference : 'Demande générale' }}
+                </span>
+                <span class="request-date">{{ formatDateTime(request.createdAt) }}</span>
+              </div>
+              <a class="request-phone" [href]="'tel:' + request.phone">
+                <app-icon name="phone" [size]="14" />
+                {{ request.phone }}
+              </a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="dash-empty">{{ 'Aucune demande pour le moment.' | t }}</p>
+      }
+    </div>
+  </section>
+
+  <section class="dash-panel property-status">
+    <header class="dash-panel-head">
+      <div>
+        <h3>{{ 'Répartition du portefeuille' | t }}</h3>
+        <p>{{ 'État actuel de vos biens.' | t }}</p>
+      </div>
+    </header>
+    <div class="status-bars">
+      @let total = data.totalProperties || 1;
+      <div class="status-bar-row">
+        <span class="status-bar-label">{{ 'Disponibles' | t }}</span>
+        <div class="status-bar-track">
+          <span
+            class="status-bar-fill fill-success"
+            [style.width.%]="(data.availableProperties / total) * 100"
+          ></span>
+        </div>
+        <strong>{{ data.availableProperties }}</strong>
+      </div>
+      <div class="status-bar-row">
+        <span class="status-bar-label">{{ 'Réservés' | t }}</span>
+        <div class="status-bar-track">
+          <span
+            class="status-bar-fill fill-warning"
+            [style.width.%]="(data.reservedProperties / total) * 100"
+          ></span>
+        </div>
+        <strong>{{ data.reservedProperties }}</strong>
+      </div>
+      <div class="status-bar-row">
+        <span class="status-bar-label">{{ 'Vendus' | t }}</span>
+        <div class="status-bar-track">
+          <span
+            class="status-bar-fill fill-pine"
+            [style.width.%]="(data.soldProperties / total) * 100"
+          ></span>
+        </div>
+        <strong>{{ data.soldProperties }}</strong>
+      </div>
+      <div class="status-bar-row">
+        <span class="status-bar-label">{{ 'Loués' | t }}</span>
+        <div class="status-bar-track">
+          <span
+            class="status-bar-fill fill-muted"
+            [style.width.%]="(data.rentedProperties / total) * 100"
+          ></span>
+        </div>
+        <strong>{{ data.rentedProperties }}</strong>
+      </div>
+    </div>
+
+    <div class="request-summary">
+      <div>
+        <span>{{ 'Demandes nouvelles' | t }}</span>
+        <strong>{{ data.newRequests }}</strong>
+      </div>
+      <div>
+        <span>{{ 'En cours' | t }}</span>
+        <strong>{{ data.inProgressRequests }}</strong>
+      </div>
+      <div>
+        <span>{{ 'Traitées' | t }}</span>
+        <strong>{{ data.processedRequests }}</strong>
+      </div>
+    </div>
+  </section>
+}

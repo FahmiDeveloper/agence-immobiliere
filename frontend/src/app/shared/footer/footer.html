@@ -1,0 +1,94 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a routerLink="/" class="brand">
+        <span class="brand-mark">
+          @if (settings().logoUrl) {
+            <img [src]="mediaUrl(settings().logoUrl)" [alt]="settings().agencyName" />
+          } @else {
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M7 42V23a17 17 0 0 1 34 0v19" stroke="currentColor" stroke-width="2.4" />
+              <path d="M16 42V25a8 8 0 0 1 16 0v17" stroke="currentColor" stroke-width="2" opacity=".55" />
+              <circle cx="24" cy="12" r="2" fill="var(--gold)" />
+            </svg>
+          }
+        </span>
+        <span class="brand-text">
+          <strong>{{ settings().agencyName }}</strong>
+          <small>Immobilier · {{ settings().city || 'Médenine' }}</small>
+        </span>
+      </a>
+      <p>
+        {{ 'Vente, location, terrains et locaux commerciaux dans le Sud tunisien. Un accompagnement humain, transparent et proche de vous.' | t }}
+      </p>
+      <div class="footer-socials">
+        @if (settings().facebookUrl) {
+          <a [href]="settings().facebookUrl" target="_blank" rel="noopener" aria-label="{{ 'Facebook' | t }}">
+            <app-icon name="facebook" [size]="18" />
+          </a>
+        }
+        @if (settings().instagramUrl) {
+          <a [href]="settings().instagramUrl" target="_blank" rel="noopener" aria-label="{{ 'Instagram' | t }}">
+            <app-icon name="instagram" [size]="18" />
+          </a>
+        }
+        <a [href]="whatsappUrl(settings().whatsapp, 'Bonjour Agence Immo, je souhaite avoir des informations.')" target="_blank" rel="noopener" aria-label="{{ 'WhatsApp' | t }}">
+          <app-icon name="whatsapp" [size]="18" />
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3>{{ 'Navigation' | t }}</h3>
+      <a routerLink="/">{{ 'Accueil' | t }}</a>
+      <a routerLink="/biens">{{ 'Nos biens' | t }}</a>
+      <a routerLink="/a-propos">{{ 'À propos' | t }}</a>
+      <a routerLink="/contact">{{ 'Contact' | t }}</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>{{ 'Contact' | t }}</h3>
+      <a [href]="telUrl(settings().phone)">
+        <app-icon name="phone" [size]="15" />
+        {{ settings().phone }}
+      </a>
+      <a [href]="'mailto:' + settings().email">
+        <app-icon name="mail" [size]="15" />
+        {{ settings().email }}
+      </a>
+      <span>
+        <app-icon name="pin" [size]="15" />
+        {{ settings().address }}<br />
+        @if (settings().city) { {{ settings().city }} }
+      </span>
+      <span>
+        <app-icon name="clock" [size]="15" />
+        {{ settings().hours }}
+      </span>
+    </div>
+
+    <div class="footer-col footer-cta">
+      <h3>{{ 'Un projet immobilier ?' | t }}</h3>
+      <p>{{ 'Parlez-nous de votre recherche, nous vous répondons rapidement sur WhatsApp.' | t }}</p>
+      <a
+        class="btn btn-gold btn-sm"
+        [href]="whatsappUrl(settings().whatsapp, 'Bonjour Agence Immo, je souhaite être accompagné(e) dans mon projet immobilier.')"
+        target="_blank"
+        rel="noopener"
+      >
+        <app-icon name="whatsapp" [size]="16" />
+        {{ 'Discuter sur WhatsApp' | t }}
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>© {{ year }} {{ settings().agencyName }}. Tous droits réservés.</span>
+      <span class="footer-legal">
+        {{ 'Site réalisé avec soin en Tunisie.' | t }}
+        <a routerLink="/admin/login">{{ 'Espace agence' | t }}</a>
+      </span>
+    </div>
+  </div>
+</footer>
