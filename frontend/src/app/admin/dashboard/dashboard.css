@@ -138,12 +138,21 @@
 
 .dashboard-columns {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1rem;
   margin-bottom: 1.1rem;
+  min-width: 0;
+}
+
+.dashboard-columns > .dash-panel {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .dash-panel {
+  min-width: 0;
+  max-width: 100%;
   padding: 1.4rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -235,6 +244,9 @@
 .top-info span {
   font-size: 0.72rem;
   color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .top-views {
@@ -418,14 +430,14 @@
 
 @media (max-width: 900px) {
   .dashboard-columns {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 620px) {
   .stat-grid,
   .dashboard-loading {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .status-bar-row {
