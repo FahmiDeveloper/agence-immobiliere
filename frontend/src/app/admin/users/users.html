@@ -1,0 +1,121 @@
+<div class="page-actions">
+  <div>
+    <h2 class="page-heading">{{ 'Comptes utilisateurs' | t }}</h2>
+    <p class="page-sub">
+      {{ 'Créez et consultez les comptes de l’agence. La gérante peut créer jusqu’à 2 comptes au total (gérant + un employé).' | t }}
+    </p>
+  </div>
+  @if (limitReached()) {
+    <span class="users-limit">{{ 'Limite de 2 comptes atteinte' | t }}</span>
+  } @else {
+    <button type="button" class="btn btn-pine btn-sm" (click)="toggleForm()">
+      <app-icon [name]="showForm() ? 'close' : 'plus'" [size]="16" />
+      {{ showForm() ? ('Annuler' | t) : ('Nouveau compte' | t) }}
+    </button>
+  }
+</div>
+
+@if (showForm() && !limitReached()) {
+  <section class="admin-card user-form-card">
+    <header class="user-form-head">
+      <span class="user-form-icon"><app-icon name="user" [size]="18" /></span>
+      <div>
+        <h3>{{ 'Créer un compte employé' | t }}</h3>
+        <p>{{ 'Le compte employé peut gérer les biens et les demandes, sans pouvoir supprimer.' | t }}</p>
+      </div>
+    </header>
+
+    <form (ngSubmit)="submit()">
+      <div class="form-grid">
+        <div class="field">
+          <label for="u-name">{{ 'Nom complet *' | t }}</label>
+          <input id="u-name" type="text" [(ngModel)]="form.fullName" name="fullName" required />
+        </div>
+        <div class="field">
+          <label for="u-email">{{ 'Adresse e-mail *' | t }}</label>
+          <input id="u-email" type="email" [(ngModel)]="form.email" name="email" required />
+        </div>
+        <div class="field span-2">
+          <label for="u-password">{{ 'Mot de passe *' | t }}</label>
+          <input
+            id="u-password"
+            type="password"
+            [(ngModel)]="form.password"
+            name="password"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          />
+          <span class="field-hint">{{ '8 caractères minimum. Communiquez-le à l’employé(e) de façon sécurisée.' | t }}</span>
+        </div>
+      </div>
+
+      @if (errorMessage()) {
+        <p class="field-error mt-2">{{ errorMessage() }}</p>
+      }
+
+      <div class="user-form-actions">
+        <button type="button" class="btn btn-outline btn-sm" (click)="toggleForm()">{{ 'Annuler' | t }}</button>
+        <button type="submit" class="btn btn-pine btn-sm" [disabled]="submitting()">
+          @if (submitting()) {
+            <span class="spinner spinner-light"></span>
+            {{ 'Création…' | t }}
+          } @else {
+            <app-icon name="check" [size]="15" />
+            {{ 'Créer le compte' | t }}
+          }
+        </button>
+      </div>
+    </form>
+  </section>
+}
+
+<div class="admin-card">
+  @if (loading()) {
+    <div class="users-loading">
+      @for (item of [1, 2]; track item) {
+        <div class="skeleton users-skeleton"></div>
+      }
+    </div>
+  } @else {
+    <ul class="user-list">
+      @for (user of users(); track user.id) {
+        <li class="user-row">
+          <span class="user-avatar" [class.user-avatar-manager]="user.role === 'MANAGER'">
+            {{ initials(user.fullName) }}
+          </span>
+          <div class="user-info">
+            <div class="user-name">
+              <strong>{{ user.fullName }}</strong>
+              @if (user.role === 'MANAGER') {
+                <span class="badge badge-gold">{{ 'Gérante' | t }}</span>
+              } @else {
+                <span class="badge badge-info">{{ 'Employé(e)' | t }}</span>
+              }
+            </div>
+            <span class="user-email">{{ user.email }}</span>
+          </div>
+          <span class="user-date">Créé le {{ formatDate(user.createdAt) }}</span>
+          <span class="user-status"><app-icon name="check" [size]="13" /> {{ 'Actif' | t }}</span>
+          @if (user.role !== 'MANAGER') {
+            <button
+              type="button"
+              class="user-delete"
+              (click)="deleteUser(user)"
+              title="{{ 'Supprimer le compte' | t }}"
+              aria-label="{{ 'Supprimer le compte' | t }}"
+            >
+              <app-icon name="trash" [size]="15" />
+            </button>
+          }
+        </li>
+      }
+    </ul>
+    <div class="users-note">
+      <app-icon name="info" [size]="15" />
+      <p>
+        {{ 'La connexion est limitée à 2 comptes au total : un gérant et un employé. Seule la gérante peut créer ou supprimer le compte employé ; le compte gérant est protégé.' | t }}
+      </p>
+    </div>
+  }
+</div>

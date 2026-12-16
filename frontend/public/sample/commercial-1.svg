@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Local commercial avec vitrine">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9e6ee"/>
+      <stop offset="1" stop-color="#f7edd9"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf5e9"/>
+      <stop offset="1" stop-color="#e2cfb2"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fc9d0"/>
+      <stop offset=".5" stop-color="#b6dfe2"/>
+      <stop offset="1" stop-color="#6aa6b0"/>
+    </linearGradient>
+    <linearGradient id="street" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6c1a1"/>
+      <stop offset="1" stop-color="#bca585"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="1020" cy="130" r="56" fill="#f5d9a4" opacity=".8"/>
+  <rect y="620" width="1200" height="180" fill="url(#street)"/>
+  <path d="M0 620h1200v16H0z" fill="#b49b78"/>
+
+  <g>
+    <rect x="200" y="250" width="800" height="370" fill="url(#wall)"/>
+    <rect x="200" y="250" width="800" height="16" fill="#cbb18b"/>
+    <rect x="200" y="326" width="800" height="18" fill="#3f6d70"/>
+    <rect x="220" y="344" width="760" height="8" fill="#8a7457"/>
+
+    <g>
+      <rect x="240" y="400" width="330" height="210" fill="#2e4f55"/>
+      <rect x="256" y="416" width="298" height="178" fill="url(#glass)"/>
+      <g stroke="#e7f6f6" stroke-width="5" opacity=".55">
+        <path d="M300 416v178M380 416v178M460 416v178M520 416v178"/>
+      </g>
+      <rect x="612" y="400" width="160" height="210" fill="#3a6a70"/>
+      <rect x="628" y="416" width="128" height="86" fill="#8fc9d0"/>
+      <circle cx="692" cy="540" r="4" fill="#d9b76f"/>
+      <rect x="808" y="400" width="160" height="210" fill="#2e4f55"/>
+      <rect x="824" y="416" width="128" height="178" fill="url(#glass)"/>
+      <g stroke="#e7f6f6" stroke-width="5" opacity=".55">
+        <path d="M866 416v178M908 416v178M950 416v178"/>
+      </g>
+    </g>
+
+    <g>
+      <path d="M210 360h780l-24 58H234z" fill="#3f7779"/>
+      <g fill="#f3ead7">
+        <path d="M234 418h60l-16-58h-60z"/>
+        <path d="M354 418h60l-16-58h-60z"/>
+        <path d="M474 418h60l-16-58h-60z"/>
+        <path d="M594 418h60l-16-58h-60z"/>
+        <path d="M714 418h60l-16-58h-60z"/>
+        <path d="M834 418h60l-16-58h-60z"/>
+      </g>
+      <path d="M210 360h780v10H210z" fill="#2f5c5f"/>
+    </g>
+
+    <g>
+      <rect x="470" y="274" width="260" height="34" rx="4" fill="#f6eedb"/>
+      <rect x="488" y="284" width="224" height="12" rx="4" fill="#c3ad8a"/>
+    </g>
+
+    <rect x="180" y="610" width="840" height="16" fill="#c9ad86"/>
+  </g>
+
+  <g>
+    <rect x="920" y="470" width="120" height="140" fill="#e8d6bb"/>
+    <rect x="920" y="470" width="120" height="12" fill="#cbb18b"/>
+    <rect x="944" y="502" width="72" height="58" fill="#3c646b"/>
+    <rect x="968" y="560" width="24" height="50" fill="#31565c"/>
+  </g>
+
+  <g>
+    <path d="M120 800V660c0-26 10-46 24-46s24 20 24 46v140z" fill="#8d7656"/>
+    <g fill="#37795d">
+      <path d="M144 636c-40-24-72-14-92 2 26 2 38 10 92 6z"/>
+      <path d="M144 632c38-26 72-18 92-4-26 6-38 16-92 16z"/>
+      <path d="M142 620c-10-42 0-72 16-90-2 32 4 50-16 90z"/>
+    </g>
+  </g>
+  <g>
+    <rect x="1030" y="700" width="70" height="10" rx="4" fill="#c0a887"/>
+    <rect x="1040" y="726" width="50" height="8" rx="4" fill="#c0a887"/>
+  </g>
+</svg>

@@ -1,0 +1,226 @@
+<div class="page-actions">
+  <div>
+    <h2 class="page-heading">{{ 'Portefeuille de biens' | t }}</h2>
+    <p class="page-sub">{{ totalElements() }} bien{{ totalElements() > 1 ? 's' : '' }} enregistré{{ totalElements() > 1 ? 's' : '' }}</p>
+  </div>
+  <a routerLink="/admin/biens/nouveau" class="btn btn-pine btn-sm">
+    <app-icon name="plus" [size]="16" />
+    {{ 'Nouveau bien' | t }}
+  </a>
+</div>
+
+<div class="admin-card">
+  <div class="admin-filters">
+    <div class="filter-search">
+      <app-icon name="search" [size]="17" />
+      <input
+        type="search"
+        placeholder="{{ 'Rechercher un titre, une référence, une ville…' | t }}"
+        [(ngModel)]="filters.q"
+        (keyup.enter)="applyFilters()"
+        aria-label="{{ 'Rechercher un bien' | t }}"
+      />
+    </div>
+
+    <select
+      [(ngModel)]="filters.status"
+      (ngModelChange)="applyFilters()"
+      aria-label="{{ 'Filtrer par statut' | t }}"
+    >
+      <option [ngValue]="null">{{ 'Tous les statuts' | t }}</option>
+      @for (option of statusOptions; track option[0]) {
+        <option [ngValue]="option[0]">{{ option[1] }}</option>
+      }
+    </select>
+
+    <select
+      [(ngModel)]="filters.offerType"
+      (ngModelChange)="applyFilters()"
+      aria-label="{{ 'Filtrer par transaction' | t }}"
+    >
+      <option [ngValue]="null">{{ 'Vente & location' | t }}</option>
+      <option value="VENTE">{{ 'Vente' | t }}</option>
+      <option value="LOCATION">{{ 'Location' | t }}</option>
+    </select>
+
+    <select
+      [(ngModel)]="filters.published"
+      (ngModelChange)="applyFilters()"
+      aria-label="{{ 'Filtrer par publication' | t }}"
+    >
+      <option [ngValue]="null">{{ 'Publiés et brouillons' | t }}</option>
+      <option [ngValue]="true">{{ 'Publiés' | t }}</option>
+      <option [ngValue]="false">{{ 'Brouillons' | t }}</option>
+    </select>
+
+    <select
+      [(ngModel)]="filters.hidden"
+      (ngModelChange)="applyFilters()"
+      aria-label="{{ 'Filtrer par visibilité' | t }}"
+    >
+      <option [ngValue]="null">{{ 'Tous' | t }}</option>
+      <option [ngValue]="true">{{ 'Masqués' | t }}</option>
+      <option [ngValue]="false">{{ 'Visibles' | t }}</option>
+    </select>
+
+    <button type="button" class="btn btn-outline btn-sm" (click)="resetFilters()">{{ 'Réinitialiser' | t }}</button>
+  </div>
+
+  @if (loading()) {
+    <div class="table-loading">
+      @for (item of [1, 2, 3, 4, 5]; track item) {
+        <div class="skeleton table-skeleton"></div>
+      }
+    </div>
+  } @else if (properties().length) {
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>{{ 'Bien' | t }}</th>
+            <th>{{ 'Type' | t }}</th>
+            <th>{{ 'Prix' | t }}</th>
+            <th>{{ 'Statut' | t }}</th>
+            <th>{{ 'Publication' | t }}</th>
+            <th>{{ 'Vues' | t }}</th>
+            <th class="th-actions">{{ 'Actions' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (property of properties(); track property.id) {
+            <tr [class.row-busy]="busyId() === property.id">
+              <td>
+                <div class="property-cell">
+                  <img
+                    [src]="mediaUrl(property.images[0]?.url)"
+                    [alt]="property.title"
+                    (error)="$any($event.target).src = 'placeholder.svg'"
+                  />
+                  <div class="property-cell-info">
+                    <a [routerLink]="['/admin/biens', property.id, 'modifier']" class="property-cell-title">
+                      {{ property.title }}
+                    </a>
+                    <span class="property-cell-meta">
+                      {{ property.reference }} · {{ property.city }}
+                      @if (property.featured) {
+                        <app-icon name="star" [size]="12" class="featured-star" />
+                      }
+                    </span>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="cell-strong">{{ typeLabels[property.propertyType] | t }}</span>
+                <span class="cell-sub">{{ property.offerType === 'VENTE' ? ('Vente' | t) : ('Location' | t) }}</span>
+              </td>
+              <td>
+                <span class="cell-strong price-cell">{{ formatPrice(property.price, property.offerType) }}</span>
+              </td>
+              <td>
+                <select
+                  class="status-select"
+                  [ngModel]="property.status"
+                  (ngModelChange)="changeStatus(property, $event)"
+                  [class.status-available]="property.status === 'DISPONIBLE'"
+                  [class.status-reserved]="property.status === 'RESERVE'"
+                  [class.status-sold]="property.status === 'VENDU' || property.status === 'LOUE'"
+                  aria-label="{{ 'Changer le statut' | t }}"
+                >
+                  @for (option of statusOptions; track option[0]) {
+                    <option [ngValue]="option[0]">{{ option[1] }}</option>
+                  }
+                </select>
+              </td>
+              <td>
+                <div class="flags">
+                  <button
+                    type="button"
+                    class="flag-btn"
+                    [class.on]="property.published"
+                    (click)="togglePublished(property)"
+                    [title]="property.published ? 'Dépublier' : 'Publier'"
+                  >
+                    <app-icon [name]="property.published ? 'eye' : 'eye-off'" [size]="15" />
+                    {{ property.published ? ('Publié' | t) : ('Brouillon' | t) }}
+                  </button>
+                  @if (property.hidden) {
+                    <span class="flag-hint">{{ 'Masqué' | t }}</span>
+                  }
+                </div>
+              </td>
+              <td>
+                <span class="views-cell">
+                  <app-icon name="eye" [size]="14" />
+                  {{ property.viewCount }}
+                </span>
+              </td>
+              <td>
+                <div class="row-actions">
+                  <a
+                    [routerLink]="['/admin/biens', property.id, 'modifier']"
+                    class="icon-btn"
+                    title="{{ 'Modifier' | t }}"
+                  >
+                    <app-icon name="edit" [size]="16" />
+                  </a>
+                  <a
+                    [href]="'/biens/' + property.id"
+                    target="_blank"
+                    rel="noopener"
+                    class="icon-btn"
+                    title="{{ 'Voir sur le site' | t }}"
+                  >
+                    <app-icon name="external" [size]="16" />
+                  </a>
+                  <button
+                    type="button"
+                    class="icon-btn"
+                    [class.icon-btn-active]="property.featured"
+                    (click)="toggleFeatured(property)"
+                    [title]="property.featured ? 'Retirer de la une' : 'Mettre à la une'"
+                  >
+                    <app-icon name="star" [size]="16" />
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-btn"
+                    [class.icon-btn-active]="property.hidden"
+                    (click)="toggleHidden(property)"
+                    [title]="property.hidden ? 'Rendre visible' : 'Masquer du site'"
+                  >
+                    <app-icon [name]="property.hidden ? 'eye-off' : 'eye'" [size]="16" />
+                  </button>
+                  @if (isManager()) {
+                    <button
+                      type="button"
+                      class="icon-btn icon-btn-danger"
+                      (click)="delete(property)"
+                      title="{{ 'Supprimer' | t }}"
+                    >
+                      <app-icon name="trash" [size]="16" />
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <span class="table-count">Page {{ page() + 1 }} sur {{ totalPages() || 1 }}</span>
+      <app-pagination [page]="page()" [totalPages]="totalPages()" (pageChange)="changePage($event)" />
+    </div>
+  } @else {
+    <div class="empty-state table-empty">
+      <app-icon name="building" [size]="32" />
+      <h3>{{ 'Aucun bien pour ces critères' | t }}</h3>
+      <p class="mt-1">{{ 'Modifiez vos filtres ou ajoutez un nouveau bien à votre portefeuille.' | t }}</p>
+      <div class="empty-actions">
+        <button type="button" class="btn btn-outline btn-sm" (click)="resetFilters()">{{ 'Réinitialiser' | t }}</button>
+        <a routerLink="/admin/biens/nouveau" class="btn btn-pine btn-sm">{{ 'Ajouter un bien' | t }}</a>
+      </div>
+    </div>
+  }
+</div>

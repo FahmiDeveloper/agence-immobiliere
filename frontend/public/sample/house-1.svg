@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Maison traditionnelle djerbienne">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9e8f0"/>
+      <stop offset="1" stop-color="#fbf2df"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdfa"/>
+      <stop offset="1" stop-color="#eee2cf"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9d7b9"/>
+      <stop offset="1" stop-color="#d3bb97"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f7fa0"/>
+      <stop offset="1" stop-color="#1f5d7c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="960" cy="150" r="64" fill="#f5d9a4" opacity=".8"/>
+  <rect y="570" width="1200" height="230" fill="url(#ground)"/>
+
+  <g>
+    <rect x="270" y="320" width="660" height="260" fill="url(#wall)"/>
+    <rect x="270" y="320" width="660" height="14" fill="#d8c7ad"/>
+    <path d="M500 320h200l-26-58a40 40 0 0 0-36-22H562a40 40 0 0 0-36 22z" fill="#fbf7ee"/>
+    <path d="M516 320h168l-20-44a24 24 0 0 0-22-14h-84a24 24 0 0 0-22 14z" fill="#e8dcc7"/>
+    <circle cx="800" cy="360" r="52" fill="#fdfaf4"/>
+    <path d="M800 308a52 52 0 0 1 0 104z" fill="#e9dcc6"/>
+
+    <g fill="url(#door)">
+      <path d="M560 580V438a44 44 0 0 1 88 0v142z"/>
+    </g>
+    <path d="M574 580V446a30 30 0 0 1 60 0v134z" fill="#1b5570" opacity=".45"/>
+    <circle cx="632" cy="512" r="4" fill="#d9b76f"/>
+    <g fill="#2f6f8e">
+      <rect x="380" y="396" width="70" height="52"/>
+      <rect x="486" y="396" width="50" height="52"/>
+      <rect x="716" y="396" width="50" height="52"/>
+      <rect x="798" y="470" width="66" height="50"/>
+      <rect x="330" y="480" width="66" height="50"/>
+    </g>
+    <g fill="#8fc0cc" opacity=".45">
+      <rect x="388" y="404" width="22" height="36"/>
+      <rect x="494" y="404" width="16" height="36"/>
+      <rect x="724" y="404" width="16" height="36"/>
+      <rect x="806" y="478" width="20" height="34"/>
+      <rect x="338" y="488" width="20" height="34"/>
+    </g>
+
+    <rect x="250" y="580" width="700" height="18" fill="#cdb794"/>
+    <g stroke="#b89f7b" stroke-width="4" opacity=".6">
+      <path d="M290 598v74M370 598v74M900 598v74M820 598v74"/>
+    </g>
+  </g>
+
+  <g fill="#9c7b58">
+    <rect x="306" y="290" width="8" height="34"/>
+    <rect x="886" y="290" width="8" height="34"/>
+    <rect x="300" y="286" width="20" height="6"/>
+    <rect x="880" y="286" width="20" height="6"/>
+  </g>
+
+  <g>
+    <path d="M1010 800V650c0-30 12-52 28-52 16 0 28 22 28 52v150z" fill="#8d7656"/>
+    <g fill="#37795d">
+      <path d="M1038 620c-46-28-80-16-102 2 30 2 44 12 102 8z"/>
+      <path d="M1038 616c44-30 80-20 102-6-28 6-42 18-102 18z"/>
+      <path d="M1036 604c-12-48 0-82 18-104-2 36 6 58-18 104z"/>
+      <path d="M1040 606c10-48 38-68 66-76-20 30-26 52-66 76z"/>
+    </g>
+  </g>
+
+  <g fill="#c14670">
+    <circle cx="230" cy="520" r="12"/>
+    <circle cx="206" cy="542" r="9"/>
+    <circle cx="254" cy="548" r="10"/>
+    <circle cx="220" cy="566" r="11"/>
+  </g>
+  <g fill="#37795d">
+    <circle cx="190" cy="548" r="8"/>
+    <circle cx="268" cy="580" r="7"/>
+    <circle cx="238" cy="588" r="6"/>
+  </g>
+  <g fill="#d9c3a2">
+    <circle cx="400" cy="720" r="22"/>
+    <circle cx="455" cy="720" r="22"/>
+    <circle cx="345" cy="720" r="22"/>
+  </g>
+</svg>

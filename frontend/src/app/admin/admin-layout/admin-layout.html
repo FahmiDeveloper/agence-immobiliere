@@ -1,0 +1,110 @@
+<div class="admin-shell" [class.sidebar-open]="sidebarOpen()">
+  <aside class="admin-sidebar">
+    <a routerLink="/admin/tableau-de-bord" class="admin-brand" (click)="closeSidebar()">
+      <span class="admin-brand-mark">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M7 42V23a17 17 0 0 1 34 0v19" stroke="currentColor" stroke-width="2.4" />
+          <path d="M16 42V25a8 8 0 0 1 16 0v17" stroke="currentColor" stroke-width="2" opacity=".55" />
+          <circle cx="24" cy="12" r="2" fill="var(--gold)" />
+        </svg>
+      </span>
+      <span class="admin-brand-text">
+        <strong>{{ 'Agence Immo' | t }}</strong>
+        <small>{{ 'Espace agence' | t }}</small>
+      </span>
+    </a>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">{{ 'Pilotage' | t }}</span>
+      <nav class="sidebar-nav">
+        <a
+          routerLink="/admin/tableau-de-bord"
+          routerLinkActive="active"
+          (click)="closeSidebar()"
+        >
+          <app-icon name="dashboard" [size]="18" />
+          {{ 'Tableau de bord' | t }}
+        </a>
+        <a routerLink="/admin/biens" routerLinkActive="active" (click)="closeSidebar()">
+          <app-icon name="building" [size]="18" />
+          {{ 'Biens immobiliers' | t }}
+        </a>
+        <a routerLink="/admin/demandes" routerLinkActive="active" (click)="closeSidebar()">
+          <app-icon name="inbox" [size]="18" />
+          {{ 'Demandes clients' | t }}
+          @if (newRequests() > 0) {
+            <span class="nav-badge">{{ newRequests() }}</span>
+          }
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">{{ 'Administration' | t }}</span>
+      <nav class="sidebar-nav">
+        @if (isManager()) {
+          <a routerLink="/admin/parametres" routerLinkActive="active" (click)="closeSidebar()">
+            <app-icon name="settings" [size]="18" />
+            {{ 'Paramètres' | t }}
+          </a>
+          <a routerLink="/admin/comptes" routerLinkActive="active" (click)="closeSidebar()">
+            <app-icon name="users" [size]="18" />
+            {{ 'Comptes' | t }}
+          </a>
+        }
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <a routerLink="/" class="sidebar-public" (click)="closeSidebar()">
+        <app-icon name="external" [size]="16" />
+        {{ 'Voir le site public' | t }}
+      </a>
+
+      <div class="sidebar-user">
+        <span class="sidebar-avatar">{{ initials() }}</span>
+        <span class="sidebar-user-info">
+          <strong>{{ user()?.fullName }}</strong>
+          <small>{{ isManager() ? ('Gérante' | t) : ('Employé(e)' | t) }}</small>
+        </span>
+        <button type="button" class="sidebar-logout" (click)="logout()" aria-label="{{ 'Se déconnecter' | t }}">
+          <app-icon name="logout" [size]="17" />
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="sidebar-backdrop" (click)="closeSidebar()"></div>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <button type="button" class="topbar-menu" (click)="toggleSidebar()" aria-label="{{ 'Ouvrir le menu' | t }}">
+        <app-icon name="menu" [size]="21" />
+      </button>
+
+      <div class="topbar-title">
+        <h1>{{ pageTitle() }}</h1>
+        <span class="topbar-date">{{ currentDate }}</span>
+      </div>
+
+      <div class="topbar-actions">
+        <app-language-switcher />
+        <a routerLink="/" class="topbar-public" title="{{ 'Voir le site public' | t }}">
+          <app-icon name="external" [size]="16" />
+          <span>{{ 'Site public' | t }}</span>
+        </a>
+        <span class="topbar-user">
+          <span class="topbar-avatar">{{ initials() }}</span>
+          <span class="topbar-user-text">
+            <strong>{{ user()?.fullName }}</strong>
+            <small>{{ user()?.email }}</small>
+          </span>
+        </span>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

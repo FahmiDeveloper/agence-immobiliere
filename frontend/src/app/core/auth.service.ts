@@ -1,36 +1,78 @@
-import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { SessionUser } from './models';
+import { AuthUser, LoginResponse, UserRole } from './models';
 
 const TOKEN_KEY = 'agence_token';
 const USER_KEY = 'agence_user';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private http = inject(HttpClient);
-  user = signal<SessionUser | null>(this.readUser());
+  private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
 
-  private readUser(): SessionUser | null {
-    try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch { return null; }
-  }
-  token(): string | null { return localStorage.getItem(TOKEN_KEY); }
-  isLoggedIn(): boolean { return !!this.token() && !!this.user(); }
-  isGerant(): boolean { return this.user()?.role === 'GERANT'; }
-  isEmploye(): boolean { return this.user()?.role === 'EMPLOYE'; }
+  private readonly tokenState = signal<string | null>(readStorage(TOKEN_KEY));
+  private readonly userState = signal<AuthUser | null>(readUser());
 
-  login(email: string, password: string): Observable<{ token: string; user: SessionUser }> {
-    return this.http.post<{ token: string; user: SessionUser }>(`${environment.apiUrl}/api/auth/login`, { email, password })
-      .pipe(tap((res) => {
-        localStorage.setItem(TOKEN_KEY, res.token);
-        localStorage.setItem(USER_KEY, JSON.stringify(res.user));
-        this.user.set(res.user);
-      }));
+  readonly user = this.userState.asReadonly();
+  readonly token = this.tokenState.asReadonly();
+  readonly isAuthenticated = computed(() => !!this.tokenState());
+  readonly isManager = computed(() => this.userState()?.role === 'MANAGER');
+
+  login(email: string, password: string): Observable<LoginResponse> {
+    return this.http
+      .post<LoginResponse>(`${environment.apiUrl}/api/auth/login`, { email, password })
+      .pipe(
+        tap((response) => {
+          this.tokenState.set(response.token);
+          this.userState.set(response.user);
+          localStorage.setItem(TOKEN_KEY, response.token);
+          localStorage.setItem(USER_KEY, JSON.stringify(response.user));
+        })
+      );
   }
-  logout(): void {
+
+  me(): Observable<AuthUser> {
+    return this.http
+      .get<AuthUser>(`${environment.apiUrl}/api/auth/me`)
+      .pipe(tap((user) => this.persistUser(user)));
+  }
+
+  hasRole(role: UserRole): boolean {
+    return this.userState()?.role === role;
+  }
+
+  persistUser(user: AuthUser): void {
+    this.userState.set(user);
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+  }
+
+  logout(redirect = true): void {
+    this.tokenState.set(null);
+    this.userState.set(null);
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
-    this.user.set(null);
+    if (redirect) {
+      void this.router.navigate(['/admin/login']);
+    }
+  }
+}
+
+function readStorage(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function readUser(): AuthUser | null {
+  try {
+    const raw = localStorage.getItem(USER_KEY);
+    return raw ? (JSON.parse(raw) as AuthUser) : null;
+  } catch {
+    return null;
   }
 }

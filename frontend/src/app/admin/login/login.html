@@ -1,0 +1,134 @@
+<div class="login-page">
+  <aside class="login-visual">
+    <div class="login-visual-media">
+      <img src="/sample/villa-3.svg" alt="{{ 'Villa de luxe au coucher du soleil' | t }}" />
+    </div>
+    <div class="login-visual-content">
+      <a routerLink="/" class="login-brand">
+        <span class="login-brand-mark">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M7 42V23a17 17 0 0 1 34 0v19" stroke="currentColor" stroke-width="2.4" />
+            <path d="M16 42V25a8 8 0 0 1 16 0v17" stroke="currentColor" stroke-width="2" opacity=".55" />
+            <circle cx="24" cy="12" r="2" fill="var(--gold)" />
+          </svg>
+        </span>
+        <span>
+          <strong>{{ 'Agence Immo' | t }}</strong>
+          <small>{{ 'Immobilier' | t }}</small>
+        </span>
+      </a>
+
+      <div class="login-quote">
+        <h2>{{ 'Votre espace agence,' | t }}<br />{{ 'simple et sécurisé.' | t }}</h2>
+        <p>
+          {{ 'Gérez vos biens, suivez les demandes des clients et mettez à jour votre vitrine en quelques clics.' | t }}
+        </p>
+        <ul>
+          <li><app-icon name="check" [size]="16" /> {{ 'Jusqu’à 15 photos par bien' | t }}</li>
+          <li><app-icon name="check" [size]="16" /> {{ 'Gestion des demandes clients' | t }}</li>
+          <li><app-icon name="check" [size]="16" /> {{ 'Statistiques et biens les plus vus' | t }}</li>
+        </ul>
+      </div>
+
+      <a routerLink="/" class="login-back">
+        <app-icon name="arrow-left" [size]="15" />
+        {{ 'Retour au site public' | t }}
+      </a>
+    </div>
+  </aside>
+
+  <main class="login-main">
+    <div class="login-card">
+      <span class="eyebrow">{{ 'Espace agence' | t }}</span>
+      <h1>{{ 'Connexion' | t }}</h1>
+      <p class="login-subtitle">
+        {{ 'Accédez à votre tableau de bord pour gérer l’agence.' | t }}
+      </p>
+
+      <form (ngSubmit)="submit()">
+        <div class="field">
+          <label for="login-email">{{ 'Adresse e-mail' | t }}</label>
+          <div class="input-icon">
+            <app-icon name="mail" [size]="17" />
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="username"
+              placeholder="{{ 'vous@agence-immo.tn' | t }}"
+              [(ngModel)]="credentials.email"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="login-password">{{ 'Mot de passe' | t }}</label>
+          <div class="input-icon">
+            <app-icon name="key" [size]="17" />
+            <input
+              id="login-password"
+              name="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              autocomplete="current-password"
+              placeholder="{{ 'Votre mot de passe' | t }}"
+              [(ngModel)]="credentials.password"
+              required
+            />
+            <button
+              type="button"
+              class="input-action"
+              (click)="showPassword.set(!showPassword())"
+              [attr.aria-label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+            >
+              <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="17" />
+            </button>
+          </div>
+        </div>
+
+        @if (errorMessage()) {
+          <div class="login-error">
+            <app-icon name="alert" [size]="16" />
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <button type="submit" class="btn btn-pine btn-block" [disabled]="submitting()">
+          @if (submitting()) {
+            <span class="spinner spinner-light"></span>
+            {{ 'Connexion…' | t }}
+          } @else {
+            {{ 'Se connecter' | t }}
+            <app-icon name="arrow-right" [size]="17" />
+          }
+        </button>
+      </form>
+
+      <div class="login-demo">
+        <span class="login-demo-title">{{ 'Comptes de démonstration' | t }}</span>
+        <div class="login-demo-accounts">
+          <button
+            type="button"
+            class="demo-account"
+            (click)="credentials.email = 'gerant@agence-immo.tn'; credentials.password = 'AgenceImmo2026!'"
+          >
+            <strong>{{ 'Gérante' | t }}</strong>
+            <span>{{ 'gerant&#64;agence-immo.tn' | t }}</span>
+          </button>
+          <button
+            type="button"
+            class="demo-account"
+            (click)="credentials.email = 'employe@agence-immo.tn'; credentials.password = 'Employe2026!'"
+          >
+            <strong>{{ 'Employé' | t }}</strong>
+            <span>{{ 'employe&#64;agence-immo.tn' | t }}</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="login-legal">
+        {{ 'Accès strictement réservé au personnel de l’agence. Toute tentative d’accès non autorisée est enregistrée.' | t }}
+      </p>
+    </div>
+  </main>
+</div>

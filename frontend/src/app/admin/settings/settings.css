@@ -1,0 +1,246 @@
+.page-actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.page-heading {
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.page-sub {
+  margin-top: 0.2rem;
+  max-width: 660px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.notice p {
+  line-height: 1.55;
+}
+
+.notice-info {
+  border: 1px solid rgba(58, 95, 143, 0.2);
+  background: #eef3fa;
+  color: #3a5f8f;
+}
+
+.notice-error {
+  border: 1px solid rgba(179, 69, 60, 0.25);
+  background: #faeceb;
+  color: var(--danger);
+}
+
+.settings-loading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1.2rem;
+}
+
+.settings-skeleton {
+  min-height: 320px;
+  border-radius: var(--radius);
+}
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.settings-main,
+.settings-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  min-width: 0;
+}
+
+.settings-side {
+  position: sticky;
+  top: 92px;
+}
+
+.settings-card {
+  padding: 1.4rem;
+}
+
+.settings-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-bottom: 1.2rem;
+}
+
+.settings-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--pine-light);
+  color: var(--pine);
+}
+
+.settings-head h3 {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.settings-head p {
+  margin-top: 0.1rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 1rem;
+}
+
+/* ---------------------------------------------------------
+   Logo
+   --------------------------------------------------------- */
+
+.logo-card h3,
+.help-card h3 {
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 800;
+  margin-bottom: 0.9rem;
+}
+
+.logo-preview {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background:
+    repeating-conic-gradient(#f2eee5 0% 25%, #faf7f0 0% 50%) 50% / 18px 18px;
+  overflow: hidden;
+}
+
+.logo-preview img {
+  max-width: 76%;
+  max-height: 76%;
+  object-fit: contain;
+}
+
+.logo-placeholder {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.logo-upload {
+  display: flex;
+  width: 100%;
+  margin-top: 0.8rem;
+  cursor: pointer;
+}
+
+.logo-upload input {
+  display: none;
+}
+
+.logo-upload.busy {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.logo-remove {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  border: none;
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--danger);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.logo-hint {
+  margin-top: 0.7rem;
+  font-size: 0.7rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------
+   Help
+   --------------------------------------------------------- */
+
+.help-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.help-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.help-card app-icon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--gold);
+}
+
+@media (max-width: 1080px) {
+  .settings-layout,
+  .settings-loading {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-side {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .settings-side > .btn {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .form-grid,
+  .settings-side {
+    grid-template-columns: 1fr;
+  }
+}

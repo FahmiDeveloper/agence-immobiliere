@@ -1,7 +1,33 @@
-**/node_modules/
-**/dist/
-backend/target/
-backend/uploads/
-**/.angular/
-*.log
+# Agence Immo — fichiers ignorés
+
+# Dépendances et builds
+node_modules/
+dist/
+target/
+.angular/
+*.jar
+
+# Environnements locaux
 .env
+.env.*
+!.env.example
+
+# Photos uploadées et logs
+backend/uploads/
+uploads/
+*.log
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+
+# Divers
+*.tmp
+*.bak

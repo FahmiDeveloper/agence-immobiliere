@@ -1,0 +1,422 @@
+<div class="page-actions">
+  <div>
+    <a routerLink="/admin/biens" class="back-link">
+      <app-icon name="arrow-left" [size]="15" />
+      {{ 'Retour aux biens' | t }}
+    </a>
+    <h2 class="page-heading">{{ isEdit() ? ('Modifier le bien' | t) : ('Nouveau bien' | t) }}</h2>
+    <p class="page-sub">
+      {{ isEdit() ? ('Mettez à jour les informations et les photos de votre annonce.' | t) : ('Renseignez les informations du bien. Les photos pourront être ajoutées après la création.' | t) }}
+    </p>
+  </div>
+  <div class="page-actions-buttons">
+    @if (isEdit() && property()) {
+      <a
+        [href]="'/biens/' + property()!.id"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-outline btn-sm"
+      >
+        <app-icon name="external" [size]="16" />
+        {{ 'Voir l’annonce' | t }}
+      </a>
+    }
+    <button type="button" class="btn btn-pine btn-sm" (click)="submit()" [disabled]="saving()">
+      @if (saving()) {
+        <span class="spinner spinner-light"></span>
+        {{ 'Enregistrement…' | t }}
+      } @else {
+        <app-icon name="check" [size]="16" />
+        {{ isEdit() ? ('Enregistrer' | t) : ('Créer le bien' | t) }}
+      }
+    </button>
+  </div>
+</div>
+
+@if (errorMessage()) {
+  <div class="form-error">
+    <app-icon name="alert" [size]="17" />
+    {{ errorMessage() }}
+  </div>
+}
+
+@if (loading()) {
+  <div class="form-loading">
+    <div class="skeleton form-skeleton"></div>
+    <div class="skeleton form-skeleton"></div>
+  </div>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="submit()" class="property-form">
+    <div class="form-main">
+      <section class="admin-card form-section">
+        <header class="form-section-head">
+          <span class="form-step">1</span>
+          <div>
+            <h3>{{ 'Informations générales' | t }}</h3>
+            <p>{{ 'Le titre, la description et la nature du bien.' | t }}</p>
+          </div>
+        </header>
+
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="p-title">{{ 'Titre de l’annonce *' | t }}</label>
+            <input
+              id="p-title"
+              type="text"
+              formControlName="title"
+              placeholder="{{ 'Ex. Villa moderne avec piscine à Médenine' | t }}"
+            />
+            @if (form.controls.title.touched && form.controls.title.invalid) {
+              <span class="field-error">{{ 'Le titre est obligatoire (5 caractères minimum).' | t }}</span>
+            }
+          </div>
+
+          <div class="field">
+            <label for="p-offer">{{ 'Type de transaction *' | t }}</label>
+            <select id="p-offer" formControlName="offerType">
+              <option value="VENTE">{{ 'À vendre' | t }}</option>
+              <option value="LOCATION">{{ 'À louer' | t }}</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="p-type">{{ 'Type de bien *' | t }}</label>
+            <select id="p-type" formControlName="propertyType">
+              @for (type of types; track type) {
+                <option [value]="type">{{ typeLabels[type] | t }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="p-status">{{ 'Statut *' | t }}</label>
+            <select id="p-status" formControlName="status">
+              @for (status of statuses; track status) {
+                <option [value]="status">{{ statusLabels[status] | t }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="p-price">{{ 'Prix (DT) *' | t }}</label>
+            <input
+              id="p-price"
+              type="number"
+              min="0"
+              step="100"
+              formControlName="price"
+              placeholder="{{ 'Ex. 350000' | t }}"
+            />
+            @if (form.controls.price.touched && form.controls.price.invalid) {
+              <span class="field-error">{{ 'Indiquez un prix valide.' | t }}</span>
+            }
+          </div>
+
+          <div class="field span-2">
+            <label for="p-description">{{ 'Description *' | t }}</label>
+            <textarea
+              id="p-description"
+              rows="7"
+              formControlName="description"
+              placeholder="{{ 'Décrivez le bien : atouts, environnement, état, équipements…' | t }}"
+            ></textarea>
+            @if (form.controls.description.touched && form.controls.description.invalid) {
+              <span class="field-error">{{ 'La description est obligatoire (30 caractères minimum).' | t }}</span>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-card form-section">
+        <header class="form-section-head">
+          <span class="form-step">2</span>
+          <div>
+            <h3>{{ 'Caractéristiques' | t }}</h3>
+            <p>{{ 'Surface, pièces et équipements du bien.' | t }}</p>
+          </div>
+        </header>
+
+        <div class="form-grid form-grid-4">
+          <div class="field">
+            <label for="p-area">{{ 'Surface (m²)' | t }}</label>
+            <input id="p-area" type="number" min="0" formControlName="area" placeholder="120" />
+          </div>
+          <div class="field">
+            <label for="p-rooms">{{ 'Pièces' | t }}</label>
+            <input id="p-rooms" type="number" min="0" formControlName="rooms" placeholder="4" />
+          </div>
+          <div class="field">
+            <label for="p-bedrooms">{{ 'Chambres' | t }}</label>
+            <input id="p-bedrooms" type="number" min="0" formControlName="bedrooms" placeholder="3" />
+          </div>
+          <div class="field">
+            <label for="p-bathrooms">{{ 'Salles de bain' | t }}</label>
+            <input id="p-bathrooms" type="number" min="0" formControlName="bathrooms" placeholder="2" />
+          </div>
+        </div>
+
+        <div class="field mt-2">
+          <label>{{ 'Équipements et atouts' | t }}</label>
+          <div class="feature-chips">
+            @for (feature of commonFeatures; track feature) {
+              <button
+                type="button"
+                class="chip-toggle"
+                [class.on]="isFeatureSelected(feature)"
+                (click)="toggleFeature(feature)"
+              >
+                @if (isFeatureSelected(feature)) {
+                  <app-icon name="check" [size]="13" />
+                }
+                {{ feature | t }}
+              </button>
+            }
+          </div>
+
+          <div class="custom-feature">
+            <input
+              type="text"
+              placeholder="{{ 'Ajouter un équipement personnalisé…' | t }}"
+              [ngModel]="customFeature()"
+              (ngModelChange)="customFeature.set($event)"
+              (keyup.enter)="addCustomFeature(); $event.preventDefault()"
+              [ngModelOptions]="{ standalone: true }"
+            />
+            <button type="button" class="btn btn-outline btn-sm" (click)="addCustomFeature()">
+              <app-icon name="plus" [size]="15" />
+              {{ 'Ajouter' | t }}
+            </button>
+          </div>
+
+          @if (form.controls.features.value.length) {
+            <div class="selected-features">
+              @for (feature of form.controls.features.value; track feature) {
+                <span class="selected-feature">
+                  {{ feature | t }}
+                  <button type="button" (click)="removeFeature(feature)" aria-label="{{ 'Retirer' | t }}">
+                    <app-icon name="close" [size]="12" />
+                  </button>
+                </span>
+              }
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="admin-card form-section">
+        <header class="form-section-head">
+          <span class="form-step">3</span>
+          <div>
+            <h3>{{ 'Localisation' | t }}</h3>
+            <p>{{ 'Où se trouve le bien ?' | t }}</p>
+          </div>
+        </header>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="p-city">{{ 'Ville / Gouvernorat *' | t }}</label>
+            <input id="p-city" type="text" formControlName="city" placeholder="{{ 'Ex. Médenine' | t }}" />
+            @if (form.controls.city.touched && form.controls.city.invalid) {
+              <span class="field-error">{{ 'La ville est obligatoire.' | t }}</span>
+            }
+          </div>
+          <div class="field">
+            <label for="p-neighborhood">{{ 'Quartier / Zone' | t }}</label>
+            <input
+              id="p-neighborhood"
+              type="text"
+              formControlName="neighborhood"
+              placeholder="{{ 'Ex. Centre-ville' | t }}"
+            />
+          </div>
+          <div class="field span-2">
+            <label for="p-address">{{ 'Adresse détaillée' | t }}</label>
+            <input
+              id="p-address"
+              type="text"
+              formControlName="address"
+              placeholder="{{ 'Rue, immeuble, repère…' | t }}"
+            />
+          </div>
+          <div class="field">
+            <label for="p-lat">{{ 'Latitude' | t }}</label>
+            <input id="p-lat" type="number" step="0.000001" formControlName="latitude" placeholder="33.3549" />
+          </div>
+          <div class="field">
+            <label for="p-lng">{{ 'Longitude' | t }}</label>
+            <input id="p-lng" type="number" step="0.000001" formControlName="longitude" placeholder="10.5055" />
+          </div>
+        </div>
+        <p class="form-hint">
+          <app-icon name="info" [size]="14" />
+          {{ 'Les coordonnées permettent d’afficher la carte sur la page du bien. Laissez vide pour utiliser la localisation de la ville.' | t }}
+        </p>
+      </section>
+
+      @if (isEdit()) {
+        <section class="admin-card form-section">
+          <header class="form-section-head">
+            <span class="form-step">4</span>
+            <div>
+              <h3>{{ 'Photos du bien' | t }}</h3>
+              <p>{{ 'Jusqu’à 15 photos. La première photo est l’image principale.' | t }}</p>
+            </div>
+            <span class="photo-count">{{ images().length }} / {{ maxImages }}</span>
+          </header>
+
+          <label class="upload-zone" [class.disabled]="images().length >= maxImages">
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+              multiple
+              (change)="uploadImages($event)"
+              [disabled]="images().length >= maxImages || uploading()"
+            />
+            @if (uploading()) {
+              <span class="spinner"></span>
+              <strong>{{ 'Envoi des photos…' | t }}</strong>
+            } @else {
+              <app-icon name="upload" [size]="26" />
+              <strong>{{ 'Ajouter des photos' | t }}</strong>
+              <span>{{ 'JPG, PNG, WEBP, GIF, AVIF — 8 Mo max par photo' | t }}</span>
+            }
+          </label>
+
+          @if (images().length) {
+            <p class="photo-hint">
+              <app-icon name="drag" [size]="14" />
+              {{ 'Glissez-déposez les photos pour changer leur ordre. Cliquez sur l’étoile pour définir l’image principale.' | t }}
+            </p>
+            <div class="photo-grid">
+              @for (image of images(); track image.id; let index = $index) {
+                <div
+                  class="photo-item"
+                  [class.photo-main]="index === 0"
+                  [class.photo-dragging]="draggingIndex() === index"
+                  draggable="true"
+                  (dragstart)="onDragStart(index)"
+                  (dragover)="onDragOver($event)"
+                  (drop)="onDrop(index)"
+                  (dragend)="draggingIndex.set(null)"
+                >
+                  <img [src]="mediaUrl(image.url)" [alt]="'Photo ' + (index + 1)" />
+                  @if (index === 0) {
+                    <span class="photo-badge">{{ 'Photo principale' | t }}</span>
+                  }
+                  <div class="photo-overlay">
+                    <button
+                      type="button"
+                      class="photo-action"
+                      (click)="setAsMain(index)"
+                      [disabled]="index === 0"
+                      title="{{ 'Définir comme photo principale' | t }}"
+                    >
+                      <app-icon name="star" [size]="15" />
+                    </button>
+                    <button
+                      type="button"
+                      class="photo-action"
+                      (click)="moveImage(index, -1)"
+                      [disabled]="index === 0"
+                      title="{{ 'Déplacer à gauche' | t }}"
+                    >
+                      <app-icon name="chevron-left" [size]="15" />
+                    </button>
+                    <button
+                      type="button"
+                      class="photo-action"
+                      (click)="moveImage(index, 1)"
+                      [disabled]="index === images().length - 1"
+                      title="{{ 'Déplacer à droite' | t }}"
+                    >
+                      <app-icon name="chevron-right" [size]="15" />
+                    </button>
+                    <button
+                      type="button"
+                      class="photo-action photo-delete"
+                      (click)="deleteImage(image)"
+                      title="{{ 'Supprimer la photo' | t }}"
+                    >
+                      <app-icon name="trash" [size]="15" />
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          } @else {
+            <p class="photo-empty">{{ 'Aucune photo pour le moment. Ajoutez au moins une photo pour publier le bien.' | t }}</p>
+          }
+        </section>
+      }
+    </div>
+
+    <aside class="form-side">
+      <section class="admin-card side-card">
+        <h3>{{ 'Diffusion' | t }}</h3>
+        <label class="switch-row">
+          <span>
+            <strong>{{ 'Publier l’annonce' | t }}</strong>
+            <small>{{ 'Visible sur le site public' | t }}</small>
+          </span>
+          <input type="checkbox" formControlName="published" class="switch" />
+        </label>
+        <label class="switch-row">
+          <span>
+            <strong>{{ 'Mettre à la une' | t }}</strong>
+            <small>{{ 'Affiché sur la page d’accueil' | t }}</small>
+          </span>
+          <input type="checkbox" formControlName="featured" class="switch" />
+        </label>
+        <label class="switch-row">
+          <span>
+            <strong>{{ 'Masquer du site' | t }}</strong>
+            <small>{{ 'Sans supprimer l’annonce' | t }}</small>
+          </span>
+          <input type="checkbox" formControlName="hidden" class="switch" />
+        </label>
+        <p class="side-hint">
+          <app-icon name="info" [size]="13" />
+          {{ 'Les biens vendus ou loués ne s’affichent plus dans les listes publiques.' | t }}
+        </p>
+      </section>
+
+      <section class="admin-card side-card preview-card">
+        <h3>{{ 'Aperçu de la carte' | t }}</h3>
+        <div class="mini-card">
+          <div class="mini-card-media">
+            @if (images().length) {
+              <img [src]="mediaUrl(images()[0].url)" alt="{{ 'Aperçu' | t }}" />
+            } @else {
+              <span class="mini-card-empty"><app-icon name="camera" [size]="22" /></span>
+            }
+            <span class="mini-card-offer">
+              {{ preview().offerType === 'VENTE' ? ('À vendre' | t) : ('À louer' | t) }}
+            </span>
+          </div>
+          <div class="mini-card-body">
+            <span class="mini-card-type">{{ typeLabels[preview().propertyType] | t }}</span>
+            <strong class="mini-card-title">{{ preview().title || 'Titre de votre annonce' }}</strong>
+            <span class="mini-card-price">{{ formatPrice(preview().price, preview().offerType) }}</span>
+            <span class="mini-card-loc">
+              <app-icon name="pin" [size]="12" />
+              {{ preview().city || 'Ville' }}
+            </span>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </form>
+
+  <div class="form-footer">
+    <a routerLink="/admin/biens" class="btn btn-outline">{{ 'Annuler' | t }}</a>
+    <button type="button" class="btn btn-pine" (click)="submit()" [disabled]="saving()">
+      @if (saving()) {
+        <span class="spinner spinner-light"></span>
+        {{ 'Enregistrement…' | t }}
+      } @else {
+        <app-icon name="check" [size]="17" />
+        {{ isEdit() ? ('Enregistrer les modifications' | t) : ('Créer le bien' | t) }}
+      }
+    </button>
+  </div>
+}

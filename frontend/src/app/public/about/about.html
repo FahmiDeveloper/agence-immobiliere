@@ -1,0 +1,153 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs">
+      <a routerLink="/">{{ 'Accueil' | t }}</a>
+      <span>/</span>
+      {{ 'À propos' | t }}
+    </nav>
+    <span class="eyebrow mt-2">{{ 'L’agence' | t }}</span>
+    <h1>{{ 'Une agence proche de vous, experte de sa région.' | t }}</h1>
+    <p>
+      {{ 'Depuis Médenine, nous accompagnons les familles et les investisseurs dans leurs projets immobiliers dans tout le Sud tunisien.' | t }}
+    </p>
+  </div>
+</section>
+
+<section class="section story">
+  <div class="container story-grid">
+    <div class="story-media">
+      <img src="/sample/house-2.svg" alt="{{ 'Maison traditionnelle avec jardin dans le Sud tunisien' | t }}" />
+      <div class="story-media-accent">
+        <span>{{ 'Notre ancrage' | t }}</span>
+        <strong>{{ 'Médenine · Djerba · Zarzis · Ben Gardane' | t }}</strong>
+      </div>
+    </div>
+
+    <div class="story-copy">
+      <span class="eyebrow">{{ 'Notre histoire' | t }}</span>
+      <h2 class="section-title">{{ 'L’immobilier, une affaire de confiance.' | t }}</h2>
+      <p>
+        {{ settings().aboutText }}
+      </p>
+      <p>
+        {{ 'Au fil des années, nous avons bâti une relation durable avec les habitants, les notaires et les investisseurs de la région. Cette connaissance du terrain nous permet de vous proposer des biens réellement adaptés à votre projet, avec des informations vérifiées et des conseils honnêtes.' | t }}
+      </p>
+      <div class="story-points">
+        <div>
+          <strong>{{ 'Vente' | t }}</strong>
+          <span>{{ 'Villas, maisons, appartements et terrains' | t }}</span>
+        </div>
+        <div>
+          <strong>{{ 'Location' | t }}</strong>
+          <span>{{ 'Biens meublés ou vides, courte et longue durée' | t }}</span>
+        </div>
+        <div>
+          <strong>{{ 'Conseil' | t }}</strong>
+          <span>{{ 'Estimation, accompagnement et suivi administratif' | t }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section values-section">
+  <div class="container">
+    <div class="section-head section-head-centered">
+      <div>
+        <span class="eyebrow">{{ 'Nos valeurs' | t }}</span>
+        <h2 class="section-title">{{ 'Ce qui nous guide chaque jour.' | t }}</h2>
+      </div>
+    </div>
+
+    <div class="values-grid">
+      <article class="value-card">
+        <span class="value-number">01</span>
+        <app-icon name="shield" [size]="24" />
+        <h3>{{ 'Fiabilité' | t }}</h3>
+        <p>
+          {{ 'Des biens contrôlés, des informations exactes et des engagements tenus. Nous ne vous montrons que ce que nous avons vérifié.' | t }}
+        </p>
+      </article>
+      <article class="value-card">
+        <span class="value-number">02</span>
+        <app-icon name="users" [size]="24" />
+        <h3>{{ 'Proximité' | t }}</h3>
+        <p>
+          {{ 'Un interlocuteur unique, disponible et à l’écoute. Nous prenons le temps de comprendre votre mode de vie avant de vous proposer un bien.' | t }}
+        </p>
+      </article>
+      <article class="value-card">
+        <span class="value-number">03</span>
+        <app-icon name="sparkles" [size]="24" />
+        <h3>{{ 'Transparence' | t }}</h3>
+        <p>
+          {{ 'Prix clairs, photos réelles, détails complets. Vous savez exactement ce que vous visitez et ce que vous signez.' | t }}
+        </p>
+      </article>
+      <article class="value-card">
+        <span class="value-number">04</span>
+        <app-icon name="pin" [size]="24" />
+        <h3>{{ 'Expertise locale' | t }}</h3>
+        <p>
+          {{ 'Les quartiers, les tendances de prix, les opportunités naissantes : nous connaissons le Sud tunisien comme notre poche.' | t }}
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section-sand commitments">
+  <div class="container commitments-grid">
+    <div class="commitments-copy">
+      <span class="eyebrow">{{ 'Notre engagement' | t }}</span>
+      <h2 class="section-title">{{ 'Vous accompagner, de la première visite à la remise des clés.' | t }}</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-number">1</span>
+          <div>
+            <strong>{{ 'Écoute de votre projet' | t }}</strong>
+            <p>{{ 'Budget, localisation, type de bien, délais : nous cernons vos besoins réels.' | t }}</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">2</span>
+          <div>
+            <strong>{{ 'Sélection personnalisée' | t }}</strong>
+            <p>{{ 'Nous vous proposons une short-list de biens correspondant à vos critères.' | t }}</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">3</span>
+          <div>
+            <strong>{{ 'Visites accompagnées' | t }}</strong>
+            <p>{{ 'Nous organisons les visites et répondons à toutes vos questions techniques.' | t }}</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">4</span>
+          <div>
+            <strong>{{ 'Concrétisation sereine' | t }}</strong>
+            <p>{{ 'Nous vous accompagnons jusqu’à la signature et au-delà.' | t }}</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <div class="commitments-media">
+      <img src="/sample/villa-1.svg" alt="{{ 'Villa moderne avec piscine' | t }}" />
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-band-inner">
+    <div>
+      <span class="eyebrow">{{ 'Faisons connaissance' | t }}</span>
+      <h2>{{ 'Votre projet mérite une agence à votre écoute.' | t }}</h2>
+      <p>{{ 'Passez nous voir en agence ou contactez-nous par téléphone ou WhatsApp.' | t }}</p>
+    </div>
+    <a routerLink="/contact" class="btn btn-gold">
+      {{ 'Nous contacter' | t }}
+      <app-icon name="arrow-right" [size]="17" />
+    </a>
+  </div>
+</section>

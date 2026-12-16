@@ -1,22 +1,29 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { CommonModule } from '@angular/common';
-import { Header } from '../shared/header';
-import { Footer } from '../shared/footer';
-import { WhatsappFab } from '../shared/whatsapp-fab';
-import { ApiService } from '../core/api.service';
+import { Component, inject, signal } from '@angular/core';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
+import { Footer } from '../shared/footer/footer';
+import { Header } from '../shared/header/header';
+import { WhatsappFab } from '../shared/whatsapp-fab/whatsapp-fab';
 
 @Component({
   selector: 'app-public-layout',
-  imports: [CommonModule, RouterOutlet, Header, Footer, WhatsappFab],
+  imports: [RouterOutlet, Header, Footer, WhatsappFab],
   template: `
     <app-header />
-    <main><router-outlet /></main>
+    <main>
+      <router-outlet />
+    </main>
     <app-footer />
     <app-whatsapp-fab />
   `,
 })
-export class PublicLayout implements OnInit {
-  private api = inject(ApiService);
-  ngOnInit(): void { this.api.loadAgence().subscribe({ error: () => {} }); }
+export class PublicLayout {
+  private readonly router = inject(Router);
+  protected readonly isAdmin = signal(false);
+
+  constructor() {
+    this.router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe((event) => this.isAdmin.set(event.urlAfterRedirects.startsWith('/admin')));
+  }
 }

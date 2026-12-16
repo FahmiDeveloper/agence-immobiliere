@@ -24,7 +24,9 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.css"]
+            "styles": [
+              "src/styles.css"
+            ]
           },
           "configurations": {
             "production": {
@@ -57,10 +59,6 @@
           "defaultConfiguration": "production"
         },
         "serve": {
-          "options": {
-            "allowedHosts": ["diploma-economic-activist.ngrok-free.dev"],
-            "proxyConfig": "proxy.conf.json"
-          },
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {

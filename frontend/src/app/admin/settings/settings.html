@@ -1,0 +1,233 @@
+<div class="page-actions">
+  <div>
+    <h2 class="page-heading">{{ 'Paramètres de l’agence' | t }}</h2>
+    <p class="page-sub">
+      {{ 'Ces informations alimentent le site public : en-tête, pied de page, contact et WhatsApp.' | t }}
+    </p>
+  </div>
+  @if (isManager()) {
+    <button type="button" class="btn btn-pine btn-sm" (click)="save()" [disabled]="saving() || loading()">
+      @if (saving()) {
+        <span class="spinner spinner-light"></span>
+        {{ 'Enregistrement…' | t }}
+      } @else {
+        <app-icon name="check" [size]="16" />
+        {{ 'Enregistrer' | t }}
+      }
+    </button>
+  }
+</div>
+
+@if (!isManager()) {
+  <div class="notice notice-info">
+    <app-icon name="shield" [size]="17" />
+    <p>
+      {{ 'Vous consultez les paramètres en lecture seule. Seule la gérante peut les modifier.' | t }}
+    </p>
+  </div>
+}
+
+@if (errorMessage()) {
+  <div class="notice notice-error">
+    <app-icon name="alert" [size]="17" />
+    <p>{{ errorMessage() }}</p>
+  </div>
+}
+
+@if (loading()) {
+  <div class="settings-loading">
+    <div class="skeleton settings-skeleton"></div>
+    <div class="skeleton settings-skeleton"></div>
+  </div>
+} @else if (form(); as data) {
+  <div class="settings-layout">
+    <div class="settings-main">
+      <section class="admin-card settings-card">
+        <header class="settings-head">
+          <span class="settings-icon"><app-icon name="building" [size]="18" /></span>
+          <div>
+            <h3>{{ 'Identité de l’agence' | t }}</h3>
+            <p>{{ 'Nom, slogan et présentation affichés sur le site.' | t }}</p>
+          </div>
+        </header>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="s-name">{{ 'Nom de l’agence *' | t }}</label>
+            <input id="s-name" type="text" [(ngModel)]="data.agencyName" [disabled]="!isManager()" />
+          </div>
+          <div class="field">
+            <label for="s-slogan">{{ 'Slogan' | t }}</label>
+            <input id="s-slogan" type="text" [(ngModel)]="data.slogan" [disabled]="!isManager()" />
+          </div>
+          <div class="field span-2">
+            <label for="s-about">{{ 'Texte de présentation' | t }}</label>
+            <textarea
+              id="s-about"
+              rows="5"
+              [(ngModel)]="data.aboutText"
+              [disabled]="!isManager()"
+              placeholder="{{ 'Présentez l’agence, son expérience, ses valeurs…' | t }}"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-card settings-card">
+        <header class="settings-head">
+          <span class="settings-icon"><app-icon name="phone" [size]="18" /></span>
+          <div>
+            <h3>{{ 'Coordonnées' | t }}</h3>
+            <p>{{ 'Téléphone, WhatsApp, e-mail et adresse de l’agence.' | t }}</p>
+          </div>
+        </header>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="s-phone">{{ 'Téléphone' | t }}</label>
+            <input id="s-phone" type="tel" [(ngModel)]="data.phone" [disabled]="!isManager()" placeholder="+216 …" />
+          </div>
+          <div class="field">
+            <label for="s-whatsapp">{{ 'Numéro WhatsApp' | t }}</label>
+            <input
+              id="s-whatsapp"
+              type="tel"
+              [(ngModel)]="data.whatsapp"
+              [disabled]="!isManager()"
+              placeholder="+216 …"
+            />
+          </div>
+          <div class="field">
+            <label for="s-email">{{ 'E-mail' | t }}</label>
+            <input id="s-email" type="email" [(ngModel)]="data.email" [disabled]="!isManager()" />
+          </div>
+          <div class="field">
+            <label for="s-city">{{ 'Ville' | t }}</label>
+            <input id="s-city" type="text" [(ngModel)]="data.city" [disabled]="!isManager()" />
+          </div>
+          <div class="field span-2">
+            <label for="s-address">{{ 'Adresse' | t }}</label>
+            <input id="s-address" type="text" [(ngModel)]="data.address" [disabled]="!isManager()" />
+          </div>
+          <div class="field span-2">
+            <label for="s-hours">{{ 'Horaires d’ouverture' | t }}</label>
+            <input
+              id="s-hours"
+              type="text"
+              [(ngModel)]="data.hours"
+              [disabled]="!isManager()"
+              placeholder="{{ 'Lundi – Samedi : 8h30 – 18h30' | t }}"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-card settings-card">
+        <header class="settings-head">
+          <span class="settings-icon"><app-icon name="map" [size]="18" /></span>
+          <div>
+            <h3>{{ 'Localisation et réseaux' | t }}</h3>
+            <p>{{ 'Position sur la carte et liens vers vos réseaux sociaux.' | t }}</p>
+          </div>
+        </header>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="s-lat">{{ 'Latitude' | t }}</label>
+            <input
+              id="s-lat"
+              type="number"
+              step="0.000001"
+              [(ngModel)]="data.latitude"
+              [disabled]="!isManager()"
+              placeholder="33.3549"
+            />
+          </div>
+          <div class="field">
+            <label for="s-lng">{{ 'Longitude' | t }}</label>
+            <input
+              id="s-lng"
+              type="number"
+              step="0.000001"
+              [(ngModel)]="data.longitude"
+              [disabled]="!isManager()"
+              placeholder="10.5055"
+            />
+          </div>
+          <div class="field">
+            <label for="s-facebook">{{ 'Page Facebook' | t }}</label>
+            <input
+              id="s-facebook"
+              type="url"
+              [(ngModel)]="data.facebookUrl"
+              [disabled]="!isManager()"
+              placeholder="{{ 'https://facebook.com/…' | t }}"
+            />
+          </div>
+          <div class="field">
+            <label for="s-instagram">{{ 'Compte Instagram' | t }}</label>
+            <input
+              id="s-instagram"
+              type="url"
+              [(ngModel)]="data.instagramUrl"
+              [disabled]="!isManager()"
+              placeholder="{{ 'https://instagram.com/…' | t }}"
+            />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="settings-side">
+      <section class="admin-card settings-card logo-card">
+        <h3>{{ 'Logo de l’agence' | t }}</h3>
+        <div class="logo-preview">
+          @if (data.logoUrl) {
+            <img [src]="mediaUrl(data.logoUrl)" alt="{{ 'Logo de l’agence' | t }}" />
+          } @else {
+            <span class="logo-placeholder"><app-icon name="building" [size]="30" /></span>
+          }
+        </div>
+        @if (isManager()) {
+          <label class="btn btn-outline btn-sm logo-upload" [class.busy]="uploadingLogo()">
+            <input type="file" accept="image/*" (change)="uploadLogo($event)" [disabled]="uploadingLogo()" />
+            @if (uploadingLogo()) {
+              <span class="spinner"></span>
+              {{ 'Envoi…' | t }}
+            } @else {
+              <app-icon name="upload" [size]="15" />
+              {{ 'Changer le logo' | t }}
+            }
+          </label>
+          @if (data.logoUrl) {
+            <button type="button" class="logo-remove" (click)="removeLogo()">{{ 'Retirer le logo' | t }}</button>
+          }
+        }
+        <p class="logo-hint">
+          {{ 'Format carré recommandé, image de 8 Mo maximum. Le logo apparaît dans l’en-tête et le pied de page.' | t }}
+        </p>
+      </section>
+
+      <section class="admin-card settings-card help-card">
+        <h3>{{ 'Bon à savoir' | t }}</h3>
+        <ul>
+          <li><app-icon name="check" [size]="13" /> {{ 'Les modifications sont visibles immédiatement sur le site.' | t }}</li>
+          <li><app-icon name="check" [size]="13" /> {{ 'Le numéro WhatsApp sert au bouton de contact flottant.' | t }}</li>
+          <li><app-icon name="check" [size]="13" /> {{ 'Les coordonnées GPS alimentent la carte de la page Contact.' | t }}</li>
+        </ul>
+      </section>
+
+      @if (isManager()) {
+        <button type="button" class="btn btn-pine btn-block" (click)="save()" [disabled]="saving()">
+          @if (saving()) {
+            <span class="spinner spinner-light"></span>
+            {{ 'Enregistrement…' | t }}
+          } @else {
+            <app-icon name="check" [size]="16" />
+            {{ 'Enregistrer les paramètres' | t }}
+          }
+        </button>
+      }
+    </aside>
+  </div>
+}

@@ -1,0 +1,326 @@
+@if (loading()) {
+  <section class="detail-loading container">
+    <div class="skeleton skeleton-main"></div>
+    <div class="skeleton skeleton-side"></div>
+  </section>
+} @else if (notFound() || !property()) {
+  <section class="not-found container">
+    <span class="not-found-icon"><app-icon name="home" [size]="38" /></span>
+    <h1>{{ 'Ce bien n’est pas disponible' | t }}</h1>
+    <p>
+      {{ 'Il a peut-être été vendu, loué ou retiré de la vente. Découvrez nos autres biens disponibles ou contactez-nous pour une recherche personnalisée.' | t }}
+    </p>
+    <div class="not-found-actions">
+      <a routerLink="/biens" class="btn btn-pine">{{ 'Voir les biens disponibles' | t }}</a>
+      <a routerLink="/contact" class="btn btn-outline">{{ 'Nous contacter' | t }}</a>
+    </div>
+  </section>
+} @else {
+  @let item = property()!;
+
+  <section class="detail-head">
+    <div class="container">
+      <nav class="breadcrumbs">
+        <a routerLink="/">{{ 'Accueil' | t }}</a>
+        <span>/</span>
+        <a routerLink="/biens">{{ 'Nos biens' | t }}</a>
+        <span>/</span>
+        <strong>{{ item.reference }}</strong>
+      </nav>
+
+      <div class="detail-title-row">
+        <div>
+          <div class="detail-tags">
+            <span class="badge" [class.badge-gold]="item.offerType === 'LOCATION'">
+              {{ item.offerType === 'VENTE' ? ('À vendre' | t) : ('À louer' | t) }}
+            </span>
+            <span class="badge badge-outline">{{ typeLabels[item.propertyType] | t }}</span>
+            @if (item.status !== 'DISPONIBLE') {
+              <span class="badge badge-warning">{{ statusLabels[item.status] | t }}</span>
+            }
+            <span class="reference">Réf. {{ item.reference }}</span>
+          </div>
+          <h1>{{ item.title }}</h1>
+          <p class="detail-location">
+            <app-icon name="pin" [size]="17" />
+            {{ propertyLocation(item) }}
+          </p>
+        </div>
+
+        <div class="detail-side-actions">
+          <span class="detail-price">{{ formatPrice(item.price, item.offerType) }}</span>
+          <button type="button" class="btn btn-outline btn-sm" (click)="share()">
+            <app-icon name="share" [size]="15" />
+            {{ shareCopied() ? ('Lien copié' | t) : ('Partager' | t) }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-body container">
+    <div class="detail-main">
+      <div class="gallery">
+        <button type="button" class="gallery-main" (click)="openLightbox()" aria-label="{{ 'Agrandir la photo' | t }}">
+          @if (mainImage()) {
+            <img
+              [src]="mediaUrl(mainImage()!.url)"
+              [alt]="item.title"
+              (error)="$any($event.target).src = 'placeholder.svg'"
+            />
+          } @else {
+            <div class="gallery-empty">
+              <app-icon name="camera" [size]="34" />
+              {{ 'Photos à venir' | t }}
+            </div>
+          }
+          @if (item.images.length > 0) {
+            <span class="gallery-zoom"><app-icon name="search" [size]="17" /> {{ 'Agrandir' | t }}</span>
+          }
+        </button>
+
+        @if (item.images.length > 1) {
+          <div class="gallery-thumbs">
+            @for (image of item.images; track image.id; let index = $index) {
+              <button
+                type="button"
+                class="gallery-thumb"
+                [class.active]="index === galleryIndex()"
+                (click)="selectImage(index)"
+                [attr.aria-label]="'Photo ' + (index + 1)"
+              >
+                <img [src]="mediaUrl(image.url)" [alt]="item.title + ' — photo ' + (index + 1)" />
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="detail-block">
+        <div class="specs-grid">
+          <div class="spec">
+            <app-icon name="area" [size]="20" />
+            <span class="spec-label">{{ 'Surface' | t }}</span>
+            <strong>{{ item.area ? item.area + ' m²' : '—' }}</strong>
+          </div>
+          <div class="spec">
+            <app-icon name="rooms" [size]="20" />
+            <span class="spec-label">{{ 'Pièces' | t }}</span>
+            <strong>{{ item.rooms ?? '—' }}</strong>
+          </div>
+          <div class="spec">
+            <app-icon name="bed" [size]="20" />
+            <span class="spec-label">{{ 'Chambres' | t }}</span>
+            <strong>{{ item.bedrooms ?? '—' }}</strong>
+          </div>
+          <div class="spec">
+            <app-icon name="bath" [size]="20" />
+            <span class="spec-label">{{ 'Salles de bain' | t }}</span>
+            <strong>{{ item.bathrooms ?? '—' }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <h2>{{ 'À propos de ce bien' | t }}</h2>
+        <p class="detail-description">{{ item.description }}</p>
+
+        @if (item.features.length) {
+          <h3 class="details-subtitle">{{ 'Les atouts du bien' | t }}</h3>
+          <ul class="feature-list">
+            @for (feature of item.features; track feature) {
+              <li><app-icon name="check" [size]="16" /> {{ feature | t }}</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="detail-block">
+        <h2>{{ 'Localisation' | t }}</h2>
+        <p class="muted small mb-2">
+          {{ item.address ?? propertyLocation(item) }}, {{ item.city }}
+        </p>
+        <div class="map-frame">
+          <iframe
+            [src]="mapUrl() | safeUrl"
+            title="{{ 'Localisation du bien sur la carte' | t }}"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="detail-block detail-meta">
+        <span><app-icon name="calendar" [size]="15" /> Publié le {{ formatDate(item.createdAt) }}</span>
+        <span><app-icon name="eye" [size]="15" /> {{ item.viewCount }} vues</span>
+        <span><app-icon name="copy" [size]="15" /> Réf. {{ item.reference }}</span>
+      </div>
+    </div>
+
+    <aside class="detail-side">
+      <div class="contact-card">
+        <div class="contact-card-head">
+          <span class="contact-avatar">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M7 42V23a17 17 0 0 1 34 0v19" stroke="currentColor" stroke-width="2.4" />
+              <path d="M16 42V25a8 8 0 0 1 16 0v17" stroke="currentColor" stroke-width="2" opacity=".55" />
+              <circle cx="24" cy="12" r="2" fill="var(--gold)" />
+            </svg>
+          </span>
+          <div>
+            <strong>{{ settings().agencyName }}</strong>
+            <small>{{ 'Votre conseiller immobilier' | t }}</small>
+          </div>
+        </div>
+
+        <div class="contact-card-price">
+          <span>{{ 'Prix' | t }}</span>
+          <strong>{{ formatPrice(item.price, item.offerType) }}</strong>
+        </div>
+
+        <a
+          [href]="whatsappUrl(settings().whatsapp, whatsappMessage())"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-gold btn-block"
+        >
+          <app-icon name="whatsapp" [size]="18" />
+          {{ 'Contacter sur WhatsApp' | t }}
+        </a>
+        <a [href]="telUrl(settings().phone)" class="btn btn-outline btn-block">
+          <app-icon name="phone" [size]="17" />
+          {{ settings().phone }}
+        </a>
+
+        <div class="contact-divider"><span>{{ 'ou laissez-nous un message' | t }}</span></div>
+
+        @if (submitted()) {
+          <div class="request-success">
+            <span class="request-success-icon"><app-icon name="check" [size]="20" /></span>
+            <h3>{{ 'Demande envoyée !' | t }}</h3>
+            <p>{{ 'Nous vous recontactons au plus vite pour organiser une visite.' | t }}</p>
+            <button type="button" class="btn btn-outline btn-sm mt-2" (click)="submitted.set(false)">
+              {{ 'Envoyer une autre demande' | t }}
+            </button>
+          </div>
+        } @else {
+          <form (ngSubmit)="submitRequest()" class="contact-form">
+            <div class="field">
+              <label for="req-name">{{ 'Nom complet' | t }}</label>
+              <input
+                id="req-name"
+                name="fullName"
+                type="text"
+                autocomplete="name"
+                placeholder="{{ 'Votre nom' | t }}"
+                [(ngModel)]="requestModel.fullName"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="req-phone">{{ 'Téléphone' | t }}</label>
+              <input
+                id="req-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                placeholder="+216 …"
+                [(ngModel)]="requestModel.phone"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="req-message">{{ 'Message' | t }}</label>
+              <textarea
+                id="req-message"
+                name="message"
+                rows="4"
+                [(ngModel)]="requestModel.message"
+                required
+              ></textarea>
+            </div>
+
+            @if (requestError()) {
+              <p class="field-error mb-2">{{ requestError() }}</p>
+            }
+
+            <button type="submit" class="btn btn-pine btn-block" [disabled]="submitting()">
+              @if (submitting()) {
+                <span class="spinner"></span>
+                {{ 'Envoi en cours…' | t }}
+              } @else {
+                {{ 'Envoyer ma demande' | t }}
+              }
+            </button>
+            <p class="contact-legal">
+              {{ 'Vos coordonnées restent confidentielles et ne sont utilisées que pour répondre à votre demande.' | t }}
+            </p>
+          </form>
+        }
+      </div>
+
+      <div class="side-services">
+        <h3>{{ 'Pourquoi passer par nous ?' | t }}</h3>
+        <ul>
+          <li><app-icon name="shield" [size]="16" /> {{ 'Bien visité et vérifié' | t }}</li>
+          <li><app-icon name="users" [size]="16" /> {{ 'Accompagnement personnalisé' | t }}</li>
+          <li><app-icon name="clock" [size]="16" /> {{ 'Réponse rapide, 6j/7' | t }}</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  @if (similar().length) {
+    <section class="section section-sand similar-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">{{ 'À découvrir aussi' | t }}</span>
+            <h2 class="section-title">{{ 'Biens similaires' | t }}</h2>
+          </div>
+          <a routerLink="/biens" class="btn btn-outline">{{ 'Tous les biens' | t }}</a>
+        </div>
+        <div class="grid-cards">
+          @for (related of similar(); track related.id) {
+            <app-property-card [property]="related" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  @if (lightboxOpen() && mainImage()) {
+    <div class="lightbox" (click)="closeLightbox()">
+      <button type="button" class="lightbox-close" (click)="closeLightbox()" aria-label="{{ 'Fermer' | t }}">
+        <app-icon name="close" [size]="24" />
+      </button>
+      @if (item.images.length > 1) {
+        <button
+          type="button"
+          class="lightbox-nav lightbox-prev"
+          (click)="$event.stopPropagation(); nextImage(-1)"
+          aria-label="{{ 'Photo précédente' | t }}"
+        >
+          <app-icon name="chevron-left" [size]="26" />
+        </button>
+      }
+      <img
+        class="lightbox-image"
+        [src]="mediaUrl(mainImage()!.url)"
+        [alt]="item.title"
+        (click)="$event.stopPropagation()"
+      />
+      @if (item.images.length > 1) {
+        <button
+          type="button"
+          class="lightbox-nav lightbox-next"
+          (click)="$event.stopPropagation(); nextImage(1)"
+          aria-label="{{ 'Photo suivante' | t }}"
+        >
+          <app-icon name="chevron-right" [size]="26" />
+        </button>
+      }
+      <span class="lightbox-counter">{{ galleryIndex() + 1 }} / {{ item.images.length }}</span>
+    </div>
+  }
+}

@@ -1,0 +1,8 @@
+<label class="language-switcher" aria-label="{{ 'Langue du site' | t }}">
+  <span class="language-code" aria-hidden="true">{{ shortLabel() }}</span>
+  <select [value]="current()" (change)="change($event)" aria-label="{{ 'Choisir la langue' | t }}">
+    @for (option of options; track option.code) {
+      <option [value]="option.code">{{ option.label }}</option>
+    }
+  </select>
+</label>

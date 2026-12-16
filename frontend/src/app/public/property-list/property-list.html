@@ -1,0 +1,229 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs">
+      <a routerLink="/">{{ 'Accueil' | t }}</a>
+      <span>/</span>
+      {{ 'Nos biens' | t }}
+    </nav>
+    <h1>{{ 'Nos biens immobiliers' | t }}</h1>
+    <p>
+      {{ 'Villas, appartements, maisons, terrains et locaux commerciaux à la vente et à la location dans le Sud tunisien.' | t }}
+    </p>
+  </div>
+</section>
+
+<section class="listing">
+  <div class="container listing-layout">
+    <aside class="filters" [class.open]="filtersOpen()">
+      <div class="filters-head">
+        <h2>{{ 'Filtrer' | t }}</h2>
+        <button type="button" class="filters-close" (click)="toggleFilters()" aria-label="{{ 'Fermer les filtres' | t }}">
+          <app-icon name="close" [size]="20" />
+        </button>
+      </div>
+
+      <form (ngSubmit)="applyFilters()">
+        <div class="field">
+          <label for="f-q">{{ 'Mot-clé' | t }}</label>
+          <input
+            id="f-q"
+            name="q"
+            type="search"
+            placeholder="{{ 'Villa, quartier, référence…' | t }}"
+            [(ngModel)]="filters.q"
+          />
+        </div>
+
+        <div class="field">
+          <label for="f-offer">{{ 'Transaction' | t }}</label>
+          <select id="f-offer" name="offerType" [(ngModel)]="filters.offerType">
+            <option value="">{{ 'Vente et location' | t }}</option>
+            <option value="VENTE">{{ 'À vendre' | t }}</option>
+            <option value="LOCATION">{{ 'À louer' | t }}</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-type">{{ 'Type de bien' | t }}</label>
+          <select id="f-type" name="propertyType" [(ngModel)]="filters.propertyType">
+            <option value="">{{ 'Tous les types' | t }}</option>
+            @for (type of types; track type) {
+              <option [value]="type">{{ typeLabels[type] | t }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-city">{{ 'Ville / secteur' | t }}</label>
+          <select id="f-city" name="city" [(ngModel)]="filters.city">
+            <option value="">{{ 'Toutes les villes' | t }}</option>
+            @for (city of cities(); track city) {
+              <option [value]="city">{{ city }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label>{{ 'Budget (DT)' | t }}</label>
+          <div class="price-row">
+            <input
+              name="minPrice"
+              type="number"
+              min="0"
+              step="1000"
+              placeholder="{{ 'Min' | t }}"
+              [(ngModel)]="filters.minPrice"
+              aria-label="{{ 'Prix minimum' | t }}"
+            />
+            <input
+              name="maxPrice"
+              type="number"
+              min="0"
+              step="1000"
+              placeholder="{{ 'Max' | t }}"
+              [(ngModel)]="filters.maxPrice"
+              aria-label="{{ 'Prix maximum' | t }}"
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-rooms">{{ 'Pièces minimum' | t }}</label>
+          <select id="f-rooms" name="minRooms" [(ngModel)]="filters.minRooms">
+            <option [ngValue]="null">{{ 'Toutes' | t }}</option>
+            <option [ngValue]="1">1+</option>
+            <option [ngValue]="2">2+</option>
+            <option [ngValue]="3">3+</option>
+            <option [ngValue]="4">4+</option>
+            <option [ngValue]="5">5+</option>
+          </select>
+        </div>
+
+        <div class="filters-actions">
+          <button type="submit" class="btn btn-pine btn-block">
+            <app-icon name="filter" [size]="16" />
+            {{ 'Appliquer' | t }}
+          </button>
+          <button type="button" class="btn btn-outline btn-block" (click)="resetFilters()">
+            {{ 'Réinitialiser' | t }}
+          </button>
+        </div>
+      </form>
+
+      <div class="filters-note">
+        <app-icon name="phone" [size]="16" />
+        <span>{{ 'Besoin d’aide ? Appelez-nous, nous cherchons avec vous.' | t }}</span>
+      </div>
+    </aside>
+
+    <div class="listing-main">
+      <div class="listing-toolbar">
+        <div class="listing-count">
+          <strong>{{ totalElements() }}</strong>
+          <span>{{ totalElements() > 1 ? ('biens trouvés' | t) : ('bien trouvé' | t) }}</span>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-outline btn-sm filter-toggle" (click)="toggleFilters()">
+            <app-icon name="filter" [size]="16" />
+            {{ 'Filtres' | t }}
+            @if (activeCount > 0) {
+              <span class="filter-count">{{ activeCount }}</span>
+            }
+          </button>
+
+          <label class="sort-control">
+            <app-icon name="sort" [size]="16" />
+            <span>{{ 'Trier par' | t }}</span>
+            <select [ngModel]="filters.sort" (ngModelChange)="changeSort($event)" aria-label="{{ 'Trier les résultats' | t }}">
+              @for (option of sortOptions; track option.value) {
+                <option [value]="option.value">{{ option.label | t }}</option>
+              }
+            </select>
+          </label>
+        </div>
+      </div>
+
+      @if (activeCount > 0) {
+        <div class="active-filters">
+          @if (filters.q) {
+            <button type="button" class="chip" (click)="removeFilter('q')">
+              {{ labelFor('q') }}
+              <app-icon name="close" [size]="13" />
+            </button>
+          }
+          @if (filters.offerType) {
+            <button type="button" class="chip" (click)="removeFilter('offerType')">
+              {{ labelFor('offerType') }}
+              <app-icon name="close" [size]="13" />
+            </button>
+          }
+          @if (filters.propertyType) {
+            <button type="button" class="chip" (click)="removeFilter('propertyType')">
+              {{ labelFor('propertyType') }}
+              <app-icon name="close" [size]="13" />
+            </button>
+          }
+          @if (filters.city) {
+            <button type="button" class="chip" (click)="removeFilter('city')">
+              {{ labelFor('city') }}
+              <app-icon name="close" [size]="13" />
+            </button>
+          }
+          @if (filters.minPrice != null) {
+            <button type="button" class="chip" (click)="removeFilter('minPrice')">
+              {{ labelFor('minPrice') }}
+              <app-icon name="close" [size]="13" />
+            </button>
+          }
+          @if (filters.maxPrice != null) {
+            <button type="button" class="chip" (click)="removeFilter('maxPrice')">
+              {{ labelFor('maxPrice') }}
+              <app-icon name="close" [size]="13" />
+            </button>
+          }
+          @if (filters.minRooms != null) {
+            <button type="button" class="chip" (click)="removeFilter('minRooms')">
+              {{ labelFor('minRooms') }}
+              <app-icon name="close" [size]="13" />
+            </button>
+          }
+        </div>
+      }
+
+      @if (loading()) {
+        <div class="results-grid">
+          @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+            <div class="skeleton"></div>
+          }
+        </div>
+      } @else if (results().length) {
+        <div class="results-grid">
+          @for (property of results(); track property.id; let index = $index) {
+            <app-property-card [property]="property" [priority]="index === 0" />
+          }
+        </div>
+
+        <app-pagination [page]="page()" [totalPages]="totalPages()" (pageChange)="changePage($event)" />
+      } @else {
+        <div class="empty-state">
+          <app-icon name="search" [size]="34" />
+          <h3>{{ 'Aucun bien ne correspond à votre recherche' | t }}</h3>
+          <p class="mt-1">
+            {{ 'Essayez d’élargir vos critères, ou contactez-nous : nous avons souvent des biens en avant-première non publiés.' | t }}
+          </p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-pine btn-sm" (click)="resetFilters()">
+              {{ 'Réinitialiser les filtres' | t }}
+            </button>
+            <a routerLink="/contact" class="btn btn-outline btn-sm">{{ 'Nous contacter' | t }}</a>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+@if (filtersOpen()) {
+  <div class="filters-backdrop" (click)="toggleFilters()"></div>
+}

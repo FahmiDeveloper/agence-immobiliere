@@ -1,0 +1,60 @@
+<a class="property-card" [routerLink]="['/biens', property().id]">
+  <div class="card-media">
+    <img
+      [src]="mediaUrl(property().mainImageUrl)"
+      [alt]="property().title"
+      [attr.loading]="priority() ? 'eager' : 'lazy'"
+      [attr.fetchpriority]="priority() ? 'high' : null"
+      (error)="onImageError($event)"
+    />
+    <div class="card-badges">
+      <span class="badge" [class.badge-rent]="property().offerType === 'LOCATION'">
+        {{ property().offerType === 'VENTE' ? ('À vendre' | t) : ('À louer' | t) }}
+      </span>
+      @if (property().status !== 'DISPONIBLE') {
+        <span class="badge badge-status" [class.badge-reserved]="property().status === 'RESERVE'">
+          {{ statusLabels[property().status] | t }}
+        </span>
+      }
+    </div>
+    @if (property().featured) {
+      <span class="card-featured" title="{{ 'Bien à la une' | t }}">
+        <app-icon name="star" [size]="14" />
+        {{ 'À la une' | t }}
+      </span>
+    }
+    <span class="card-reference">{{ property().reference }}</span>
+  </div>
+
+  <div class="card-body">
+    <div class="card-topline">
+      <span>{{ typeLabels[property().propertyType] | t }}</span>
+      <span class="dot"></span>
+      <span>{{ propertyLocation(property()) }}</span>
+    </div>
+    <h3>{{ property().title }}</h3>
+
+    <div class="card-specs">
+      @if (property().area) {
+        <span><app-icon name="area" [size]="15" /> {{ property().area }} m²</span>
+      }
+      @if (property().rooms) {
+        <span><app-icon name="rooms" [size]="15" /> {{ property().rooms }} p.</span>
+      }
+      @if (property().bedrooms) {
+        <span><app-icon name="bed" [size]="15" /> {{ property().bedrooms }} ch.</span>
+      }
+      @if (property().bathrooms) {
+        <span><app-icon name="bath" [size]="15" /> {{ property().bathrooms }} sdb</span>
+      }
+    </div>
+
+    <div class="card-footer">
+      <span class="card-price">{{ formatPrice(property().price, property().offerType) }}</span>
+      <span class="card-link">
+        {{ 'Découvrir' | t }}
+        <app-icon name="arrow-right" [size]="16" />
+      </span>
+    </div>
+  </div>
+</a>
