@@ -116,6 +116,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
+  width: 100%;
   transition: opacity 0.2s ease;
 }
 
@@ -133,6 +134,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
+  width: 100%;
+  min-width: 0;
   padding: 1.1rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -188,8 +191,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  max-width: 100%;
   font-size: 0.72rem;
   color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .request-card-who a:hover {
@@ -198,6 +205,7 @@
 
 .request-card-head .badge {
   align-self: flex-start;
+  flex-shrink: 0;
   font-size: 0.58rem;
 }
 
@@ -209,6 +217,7 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .request-card-property {
@@ -258,7 +267,8 @@
 .request-card-foot {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
   margin-top: auto;
   padding-top: 0.6rem;
   border-top: 1px dashed var(--line);
@@ -579,7 +589,12 @@ a.drawer-contact-item:hover {
 
 @media (max-width: 760px) {
   .request-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+
+  .request-card {
+    padding: 0.95rem;
   }
 
   .search-field {

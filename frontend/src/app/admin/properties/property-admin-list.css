@@ -83,6 +83,10 @@
   overflow-x: auto;
 }
 
+.property-cards {
+  display: none;
+}
+
 .admin-table {
   width: 100%;
   border-collapse: collapse;
@@ -351,7 +355,11 @@
   flex-wrap: wrap;
 }
 
-@media (max-width: 720px) {
+/* ---------------------------------------------------------
+   Mobile cards
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
   .admin-filters {
     padding: 0.8rem;
   }
@@ -363,5 +371,143 @@
   .admin-filters select {
     flex: 1;
     min-width: 140px;
+  }
+
+  .table-wrap {
+    display: none;
+  }
+
+  .property-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.85rem;
+    background: #fcfaf6;
+  }
+
+  .property-mcard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    min-width: 0;
+    padding: 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .property-mcard-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .property-mcard-head > img {
+    width: 78px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--sand);
+  }
+
+  .property-mcard-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .property-mcard-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  .property-mcard-title:hover {
+    color: var(--pine);
+  }
+
+  .property-mcard-info .property-cell-meta {
+    flex-wrap: wrap;
+  }
+
+  .property-mcard-price {
+    margin-top: 0.15rem;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--pine);
+  }
+
+  .property-mcard-type {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: right;
+    color: var(--ink-soft);
+  }
+
+  .property-mcard-type small {
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .property-mcard-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.65rem;
+    border-top: 1px dashed var(--line);
+  }
+
+  .property-mcard-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .property-mcard-controls .status-select {
+    flex: 1;
+    min-width: 130px;
+    min-height: 36px;
+  }
+
+  .property-mcard-actions {
+    gap: 0.2rem;
+  }
+
+  .property-mcard-actions .icon-btn {
+    width: 36px;
+    height: 36px;
+    background: #fcfaf6;
+  }
+
+  .property-mcard-actions .icon-btn-active {
+    background: #fdf8ed;
+  }
+
+  .property-mcard-actions .icon-btn-danger:hover {
+    background: #faeceb;
+  }
+
+  .table-footer {
+    padding: 0.85rem;
   }
 }
