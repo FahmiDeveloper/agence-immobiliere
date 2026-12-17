@@ -118,13 +118,27 @@
   color: var(--muted);
 }
 
+.form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-section-title h3 {
+  margin-bottom: 0;
+}
+
 .photo-count {
-  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
   background: var(--sand);
   font-size: 0.7rem;
   font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
   color: var(--ink-soft);
 }
 
@@ -491,33 +505,27 @@
    --------------------------------------------------------- */
 
 .mini-card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  min-height: 300px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  background: var(--white);
-}
-
-.mini-card-media {
-  position: relative;
-  aspect-ratio: 16 / 10;
   background: var(--sand);
 }
 
-.mini-card-media img {
+.mini-card-map {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-}
-
-.mini-card-empty {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  color: #b9b0a0;
+  border: 0;
 }
 
 .mini-card-offer {
   position: absolute;
+  z-index: 2;
   top: 0.45rem;
   left: 0.45rem;
   padding: 0.12rem 0.45rem;
@@ -531,10 +539,17 @@
 }
 
 .mini-card-body {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
   padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
 }
 
 .mini-card-type {
@@ -603,15 +618,26 @@
     grid-template-columns: 1fr;
   }
 
+  .mini-card-map {
+    width: 160%;
+    height: 160%;
+  }
+
   .photo-grid {
     grid-template-columns: 1fr 1fr;
   }
 
   .form-footer {
+    flex-wrap: wrap;
     justify-content: stretch;
   }
 
   .form-footer .btn {
-    flex: 1;
+    flex: 1 1 100%;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
   }
 }

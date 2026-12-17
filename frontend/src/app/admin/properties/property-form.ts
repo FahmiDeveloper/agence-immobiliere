@@ -17,12 +17,13 @@ import { NotificationService } from '../../core/notification.service';
 import { PropertyService } from '../../core/property.service';
 import { extractError, formatPrice, mediaUrl } from '../../core/utils';
 import { Icon } from '../../shared/icon';
+import { SafeUrlPipe } from '../../shared/safe-url.pipe';
 import { TranslatePipe } from '../../shared/translate.pipe';
 import { t } from '../../core/language.service';
 
 @Component({
   selector: 'app-property-form',
-  imports: [FormsModule, ReactiveFormsModule, RouterLink, Icon, TranslatePipe],
+  imports: [FormsModule, ReactiveFormsModule, RouterLink, Icon, SafeUrlPipe, TranslatePipe],
   templateUrl: './property-form.html',
   styleUrl: './property-form.css',
 })
@@ -58,8 +59,27 @@ export class PropertyForm implements OnInit {
     title: '',
     price: 0,
     city: '',
+    neighborhood: '',
+    address: '',
+    latitude: null as number | null,
+    longitude: null as number | null,
     offerType: 'VENTE' as OfferType,
     propertyType: 'APPARTEMENT' as PropertyType,
+  });
+
+  readonly mapUrl = computed(() => {
+    const value = this.preview();
+    if (value.latitude != null && value.longitude != null) {
+      return `https://www.google.com/maps?q=${value.latitude},${value.longitude}&z=15&output=embed`;
+    }
+    const query = [value.address, value.neighborhood, value.city]
+      .map((part) => part?.trim())
+      .filter(Boolean)
+      .join(', ');
+    if (!query) {
+      return 'https://www.google.com/maps?q=Tunisie&z=6&output=embed';
+    }
+    return `https://www.google.com/maps?q=${encodeURIComponent(query + ', Tunisie')}&z=13&output=embed`;
   });
 
   form = this.fb.group({
@@ -367,6 +387,10 @@ export class PropertyForm implements OnInit {
       title: value.title || '',
       price: value.price ?? 0,
       city: value.city || '',
+      neighborhood: value.neighborhood || '',
+      address: value.address || '',
+      latitude: value.latitude,
+      longitude: value.longitude,
       offerType: value.offerType ?? 'VENTE',
       propertyType: value.propertyType ?? 'APPARTEMENT',
     });

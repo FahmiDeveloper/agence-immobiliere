@@ -258,10 +258,12 @@
           <header class="form-section-head">
             <span class="form-step">4</span>
             <div>
-              <h3>{{ 'Photos du bien' | t }}</h3>
+              <div class="form-section-title">
+                <h3>{{ 'Photos du bien' | t }}</h3>
+                <span class="photo-count">{{ images().length }}/{{ maxImages }}</span>
+              </div>
               <p>{{ 'Jusqu’à 15 photos. La première photo est l’image principale.' | t }}</p>
             </div>
-            <span class="photo-count">{{ images().length }} / {{ maxImages }}</span>
           </header>
 
           <label class="upload-zone" [class.disabled]="images().length >= maxImages">
@@ -383,16 +385,16 @@
       <section class="admin-card side-card preview-card">
         <h3>{{ 'Aperçu de la carte' | t }}</h3>
         <div class="mini-card">
-          <div class="mini-card-media">
-            @if (images().length) {
-              <img [src]="mediaUrl(images()[0].url)" alt="{{ 'Aperçu' | t }}" />
-            } @else {
-              <span class="mini-card-empty"><app-icon name="camera" [size]="22" /></span>
-            }
-            <span class="mini-card-offer">
-              {{ preview().offerType === 'VENTE' ? ('À vendre' | t) : ('À louer' | t) }}
-            </span>
-          </div>
+          <iframe
+            class="mini-card-map"
+            [src]="mapUrl() | safeUrl"
+            title="{{ 'Localisation du bien sur la carte' | t }}"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <span class="mini-card-offer">
+            {{ preview().offerType === 'VENTE' ? ('À vendre' | t) : ('À louer' | t) }}
+          </span>
           <div class="mini-card-body">
             <span class="mini-card-type">{{ typeLabels[preview().propertyType] | t }}</span>
             <strong class="mini-card-title">{{ preview().title || 'Titre de votre annonce' }}</strong>
