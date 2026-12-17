@@ -208,6 +208,124 @@
       </table>
     </div>
 
+    <div class="property-cards">
+      @for (property of properties(); track property.id) {
+        <article class="property-mcard" [class.row-busy]="busyId() === property.id">
+          <div class="property-mcard-head">
+            <img
+              [src]="mediaUrl(property.images[0]?.url)"
+              [alt]="property.title"
+              (error)="$any($event.target).src = 'placeholder.svg'"
+            />
+            <div class="property-mcard-info">
+              <a [routerLink]="['/admin/biens', property.id, 'modifier']" class="property-mcard-title">
+                {{ property.title }}
+              </a>
+              <span class="property-cell-meta">
+                {{ property.reference }} · {{ property.city }}
+                @if (property.featured) {
+                  <app-icon name="star" [size]="12" class="featured-star" />
+                }
+              </span>
+              <strong class="property-mcard-price">{{ formatPrice(property.price, property.offerType) }}</strong>
+            </div>
+            <span class="property-mcard-type">
+              {{ typeLabels[property.propertyType] | t }}
+              <small>{{ property.offerType === 'VENTE' ? ('Vente' | t) : ('Location' | t) }}</small>
+            </span>
+          </div>
+
+          <div class="property-mcard-meta">
+            <span class="views-cell">
+              <app-icon name="eye" [size]="14" />
+              {{ property.viewCount }}
+            </span>
+            <button
+              type="button"
+              class="flag-btn"
+              [class.on]="property.published"
+              (click)="togglePublished(property)"
+              [title]="property.published ? 'Dépublier' : 'Publier'"
+            >
+              <app-icon [name]="property.published ? 'eye' : 'eye-off'" [size]="15" />
+              {{ property.published ? ('Publié' | t) : ('Brouillon' | t) }}
+            </button>
+            @if (property.hidden) {
+              <span class="flag-hint">{{ 'Masqué' | t }}</span>
+            }
+          </div>
+
+          <div class="property-mcard-controls">
+            <select
+              class="status-select"
+              [ngModel]="property.status"
+              (ngModelChange)="changeStatus(property, $event)"
+              [class.status-available]="property.status === 'DISPONIBLE'"
+              [class.status-reserved]="property.status === 'RESERVE'"
+              [class.status-sold]="property.status === 'VENDU' || property.status === 'LOUE'"
+              aria-label="{{ 'Changer le statut' | t }}"
+            >
+              @for (option of statusOptions; track option[0]) {
+                <option [ngValue]="option[0]">{{ option[1] }}</option>
+              }
+            </select>
+
+            <div class="row-actions property-mcard-actions">
+              <a
+                [routerLink]="['/admin/biens', property.id, 'modifier']"
+                class="icon-btn"
+                title="{{ 'Modifier' | t }}"
+                aria-label="{{ 'Modifier' | t }}"
+              >
+                <app-icon name="edit" [size]="16" />
+              </a>
+              <a
+                [href]="'/biens/' + property.id"
+                target="_blank"
+                rel="noopener"
+                class="icon-btn"
+                title="{{ 'Voir sur le site' | t }}"
+                aria-label="{{ 'Voir sur le site' | t }}"
+              >
+                <app-icon name="external" [size]="16" />
+              </a>
+              <button
+                type="button"
+                class="icon-btn"
+                [class.icon-btn-active]="property.featured"
+                (click)="toggleFeatured(property)"
+                [title]="property.featured ? 'Retirer de la une' : 'Mettre à la une'"
+                aria-label="{{ property.featured ? 'Retirer de la une' : 'Mettre à la une' }}"
+              >
+                <app-icon name="star" [size]="16" />
+              </button>
+              <button
+                type="button"
+                class="icon-btn"
+                [class.icon-btn-active]="property.hidden"
+                (click)="toggleHidden(property)"
+                [title]="property.hidden ? 'Rendre visible' : 'Masquer du site'"
+                aria-label="{{ property.hidden ? 'Rendre visible' : 'Masquer du site' }}"
+              >
+                <app-icon [name]="property.hidden ? 'eye-off' : 'eye'" [size]="16" />
+              </button>
+              @if (isManager()) {
+                <button
+                  type="button"
+                  class="icon-btn icon-btn-danger"
+                  (click)="delete(property)"
+                  title="{{ 'Supprimer' | t }}"
+                  aria-label="{{ 'Supprimer' | t }}"
+                >
+                  <app-icon name="trash" [size]="16" />
+                </button>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
     <div class="table-footer">
       <span class="table-count">Page {{ page() + 1 }} sur {{ totalPages() || 1 }}</span>
       <app-pagination [page]="page()" [totalPages]="totalPages()" (pageChange)="changePage($event)" />
