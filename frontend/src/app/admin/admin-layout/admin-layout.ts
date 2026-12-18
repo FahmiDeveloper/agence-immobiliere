@@ -6,7 +6,6 @@ import { AuthService } from '../../core/auth.service';
 import { Icon } from '../../shared/icon';
 import { LanguageSwitcher } from '../../shared/language-switcher/language-switcher';
 import { TranslatePipe } from '../../shared/translate.pipe';
-import { t } from '../../core/language.service';
 
 @Component({
   selector: 'app-admin-layout',
@@ -23,7 +22,6 @@ export class AdminLayout implements OnInit {
   readonly isManager = this.auth.isManager;
   readonly newRequests = this.adminState.newRequests;
   readonly sidebarOpen = signal(false);
-  readonly pageTitle = signal('Tableau de bord');
   readonly currentDate = new Intl.DateTimeFormat('fr-FR', {
     weekday: 'long',
     day: 'numeric',
@@ -41,23 +39,12 @@ export class AdminLayout implements OnInit {
       .join('');
   });
 
-  private readonly titles: Record<string, string> = {
-    '/admin/tableau-de-bord': 'Tableau de bord',
-    '/admin/biens': 'Gestion des biens',
-    '/admin/biens/nouveau': 'Nouveau bien',
-    '/admin/demandes': 'Demandes clients',
-    '/admin/parametres': t("Paramètres de l'agence"),
-    '/admin/comptes': 'Comptes utilisateurs',
-  };
-
   ngOnInit(): void {
     this.auth.me().subscribe({ error: () => {} });
     this.adminState.refresh();
-    this.updateTitle(this.router.url);
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
-      .subscribe((event) => {
-        this.updateTitle(event.urlAfterRedirects);
+      .subscribe(() => {
         this.sidebarOpen.set(false);
         this.adminState.refresh();
       });
@@ -73,14 +60,5 @@ export class AdminLayout implements OnInit {
 
   logout(): void {
     this.auth.logout();
-  }
-
-  private updateTitle(url: string): void {
-    const path = url.split('?')[0];
-    if (path.startsWith('/admin/biens/') && path.endsWith('/modifier')) {
-      this.pageTitle.set('Modifier le bien');
-      return;
-    }
-    this.pageTitle.set(this.titles[path] ?? 'Espace agence');
   }
 }
